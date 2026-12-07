@@ -15,7 +15,7 @@ flutter devices
 flutter run -d <id>
 ```
 
-`flutter build apk --debug` and `flutter build apk --profile` compile the normal entry point. After a debug build, run the Kotlin tests with `./android/gradlew -p android :app:testDebugUnitTest` (use `.\android\gradlew.bat` on Windows). The isolated local benchmark and its fixture are described in the device guide. CI compiles the release entry point, verifies the dependency lockfile and exercises the installed app on a Pixel 4 emulator. Configure signing locally for `flutter build apk --release`, following the release guide.
+`flutter build apk --debug` and `flutter build apk --profile` compile the normal entry point. After a debug build, run the Kotlin tests with `./android/gradlew -p android :app:testDebugUnitTest` (use `.\android\gradlew.bat` on Windows). The isolated local benchmark and its fixture are described in the device guide. CI compiles the release entry point, verifies the dependency lockfile and exercises the installed app on an Android emulator. Configure signing locally for `flutter build apk --release`, following the release guide.
 
 Local tests that exercise Standard can use a disposable 32-byte test key in an ignored `config.local.test.json` file, under `ORGANESSONIUM_LEGACY_MASTER_KEY`. Pass that file to `flutter test --dart-define-from-file=config.local.test.json`. CI uses the installed release UI.
 
@@ -28,7 +28,7 @@ For general installation, `flutter build apk --release` produces a universal APK
 
 ## Android CI on GitHub
 
-[Android CI](.github/workflows/android.yml) checks pull requests and pushes to `main`. It analyzes the app with the locked dependencies, runs `flutter build apk --release`, and checks the ELF architecture of each native library for ARM 32-bit, ARM 64-bit and x86-64. On a fresh Pixel 4 emulator it installs the APK, checks startup, uses the native token editor and validates navigation into Security and back through a cold start. The resulting `android-release-ui-verified` artifact is available from a successful push. CI signs it with a temporary key for installation on the test emulator. For distributing updates, use the signing key that matches the installed app.
+[Android CI](.github/workflows/android.yml) checks pull requests and pushes to `main`. It analyzes the app with the locked dependencies, runs `flutter build apk --release`, and checks the ELF architecture of each native library for ARM 32-bit, ARM 64-bit and x86-64. On a fresh Android emulator with a generic phone profile it installs the APK, checks startup, uses the native token editor and validates navigation into Security and back through a cold start. The resulting `android-release-ui-verified` artifact is available from a successful push. CI signs it with a temporary key for installation on the test emulator. For distributing updates, use the signing key that matches the installed app.
 
 ### Real Discord regression
 

@@ -77,12 +77,12 @@ jobs:
           git diff --exit-code -- pubspec.lock
           python3 tool/ci/android_ui.py abi --apk "$RELEASE_APK"
 
-      - name: Start a fresh Pixel 4 emulator
+      - name: Start a fresh Android emulator
         run: |
           test -c /dev/kvm
           sudo chmod a+rw /dev/kvm
           printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
-            --name organessonium-ci --package 'system-images;android-35;google_apis;x86_64' --device pixel_4
+            --name organessonium-ci --package 'system-images;android-35;google_apis;x86_64' --device medium_phone
           nohup "$ANDROID_HOME/emulator/emulator" @organessonium-ci -port 5554 \
             -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect \
             > "$RUNNER_TEMP/emulator.log" 2>&1 &
@@ -93,7 +93,7 @@ jobs:
             fi
             sleep 2
           done
-          echo "::error::The Pixel 4 emulator did not finish booting"
+          echo "::error::The Android emulator did not finish booting"
           exit 1
 
       - name: Exercise the installed release UI
