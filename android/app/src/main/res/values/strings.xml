@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Organess&#x00F4;nium</string>
+    <string name="transfer_notification_channel_name">File transfers</string>
+    <string name="transfer_notification_channel_description">Persistent upload and download progress</string>
+    <string name="transfer_notification_title">Transfer in progress</string>
+    <string name="transfer_notification_preparing">Preparing&#x2026;</string>
+    <string name="error_source_missing">No source file was provided.</string>
+    <string name="error_video_paths_missing">No video or destination was provided.</string>
+    <string name="error_picker_busy">Another file picker is already open.</string>
+    <string name="error_picker_uri_missing">The selected file has no URI.</string>
+    <string name="error_save_busy">Another file is already waiting for permission.</string>
+    <string name="error_download_space">There is not enough space in Downloads to save this file.</string>
+    <string name="error_download_save">Could not save the file to Downloads.</string>
+    <string name="error_storage_permission_denied">Permission to save to Downloads was denied.</string>
+    <string name="error_source_video_not_found">The source video was not found.</string>
+</resources>

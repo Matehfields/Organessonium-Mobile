@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="organessonium_launcher_background">#1A1A1A</color>
+    <color name="organessonium_launch_background">#FAFAFA</color>
+    <color name="organessonium_launch_logo">#202124</color>
+</resources>

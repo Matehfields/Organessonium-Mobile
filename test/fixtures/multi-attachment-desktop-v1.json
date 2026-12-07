@@ -1,0 +1,482 @@
+{
+  "generator": "Organessonium desktop EncryptionService",
+  "customMasterKey": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "cases": [
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "original",
+      "index": 0,
+      "chunkCount": 3,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgb3JpZ2luYWwgMCDwn5O3",
+      "payload": "T1JHQUVTR0MBAQAAAAEAAAADAAAAAAAAADkwzopi2zrMyGizCkzKjjP\u002BOmJ9sWt4\u002B3dEUx6Dc7dUtOYIFAsnbLXJ/Hie30\u002Bv8WdnVxcqHR1p5U4aL7Nk3PPx2Cjcm/M0uXNWs\u002BhPYr66C0NBVvRcwGYGE71i2PxnSbOFfVzRlQ=="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "original",
+      "index": 1,
+      "chunkCount": 3,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgb3JpZ2luYWwgMSDwn5O3",
+      "payload": "T1JHQUVTR0MBAQAAAAIAAAADAAAAAAAAADkwzopi2zrMyGizCkzKjjP\u002BH7PrD0\u002Bg1DFc3Z3L8GoEwQmQA0xGAVwrR/V8hw7zhAW7lNf89pcTVM69IBXaDRxIkQi3/5QLqsAqIPyFpPGwQlhbttR94nNHSVxQ1r\u002B8qW//pJ/M0A=="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "original",
+      "index": 2,
+      "chunkCount": 3,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgb3JpZ2luYWwgMiDwn5O3",
+      "payload": "T1JHQUVTR0MBAQAAAAMAAAADAAAAAAAAADkwzopi2zrMyGizCkzKjjP\u002Bk23lpd/i8oSCeTnqRzcRNZo\u002Bj0db1bp9TnwxgZ7uyDSndIo0FqYMOxVGlMmUlmirza1ToXoqBkMI51Hl0nCoLF7MfqAS4MJHMfIcPJ\u002BieZMMObzVjA=="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "preview",
+      "index": 0,
+      "chunkCount": 1,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgcHJldmlldyAwIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAgAAAAEAAAABAAAAAAAAADgwzopi2zrMyGizCkzKjjP\u002BCYCki8k/cUkYRP/b1hN\u002BRX4W4qpM1IfRRei3U\u002BlYea2Cojq9UVRvxo/6cczLUFfvJveKljdRHOpCX8UjTEVzEh7zCqFrUT3cBNbT1gddoennw61d"
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 0,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDAg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAEAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002BG0jR1nrZCHJaIiH4l7g9Fk/XOWLd6yb7rIgdOjHuOgFdPPYvunWADxceTI1YrL4FWfyW1mvravouMd5fZH3GDfhaX4vcbbichWC4cBn/\u002Bf9rOgR2cDE="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 1,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDEg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAIAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002BYllyIGSH9hwqx7u8bzC4dv6ErSSDKpkXw0nt0INMDDKwCzX7K1Qy\u002BzVnbc9JhMlrvz9M55GUpObptB2tNeIllCxXDU9XMhDGiyz3p365ekIa07fCa5w="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 2,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDIg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAMAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002BcD3IkS3Y/nUZLLzTrOlUIw/rXZJoPaD4f4zyiuDe9GbrwnezFf\u002BncrFQuFOQA/IfPo38RGSnRZP7/FJmimWiFxoSYzM\u002BFwhBqWCLFJMGe1YbiWuvCI8="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 3,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDMg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAQAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002BeqZ\u002BN6BzE1lJMflNQwJEdv/mdktc2zN2YMQ6zB/Uey2FHwRVM6rmb47o8GKrauN96WAP0iq0uX06QfJxw/Nl58nuYrHDCzMoaVZ218xAXsSJEwU/zy8="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 4,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDQg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAUAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002BD0FolKCl/82zadjKsEGKCK/1\u002BKP80jbIFJeVnLvndRQ9XWr9yUyhKd5hMOzCLd19BtltsbcN\u002B82SIZE9jMX6dI/91F7pDW8fLVxMjrGfVnDa1ChmxE4="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 5,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDUg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAYAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002BOOkAXGuKlZJHUGbnEJlWT3rW9N002ZsVUeBPw8XKQb2iPP4qCGKHw\u002BQzjMZbeKs\u002BSxuRMeChoVz18uKryK9uxOCOvlelYnZ5BJB7v0PXLFwJa4WYavQ="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 6,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDYg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAcAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002BJZRFcs0ZDxlboG16Z9H\u002BmJt2zX5A7BwgrvpfBOtCnQHPcp\u002Bbp37opaxoVs8KZoGZ4yoMy5aQ7wjlhuGCeteHENYeCwhBw7bmgTZdkccNiAakpnlHBdg="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 7,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDcg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAgAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002Bg/NzpkW/ywZn6cSwTvKMQZL7Vhg6Mmvw8KgaODjllqyhgDyTis2KAeZOmY0cTcU1dNKUBQ5QtOQddRJRZ69mEiuhqfTODEXAni5OAxY1N/QeQGtlD0w="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 8,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDgg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAkAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002B1ke47FP2nmzPowqvh/VNUXEjkd5Z\u002BB9dWW2xtIDjJibfOk\u002BtaEerIjtrv1P90VBgIg8UOcyHYi3apzMgm1hSy5w79wehoNIZBPN64incTGXJOnOzdMo="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 9,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDkg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAwAAAAoAAAANAAAAAAAAADowzopi2zrMyGizCkzKjjP\u002B\u002BeSrMojH4\u002BM/ndhOUjlwhbuRM6ZJtpxNH62a58we2mX1K34cOdR02LQbCbIfZVQHVcR9HU\u002BuzUcvlnVSInVdrgVD9pKQU\u002B70mR4qICaU0Ogv4fTCeEw="
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 10,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDEwIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAsAAAANAAAAAAAAADswzopi2zrMyGizCkzKjjP\u002BxBEbCALwAypjNkSF05dahjef/jzYtV4DwuKS8Vg4JYIhxOoLv6zHNubvWIVT6z6NGquXvmdTIXs1qkYwMwDoe43DmumOpc6ovBdYuZtfkuIm1b7eKYEd"
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 11,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDExIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAwAAAANAAAAAAAAADswzopi2zrMyGizCkzKjjP\u002BaUINnRNTBr3/bVOb9GE0D5gbsgigrKa8FEFmXsloC44w1i1Q70OAAOTdQrVwUzg\u002BPfahGTgnGrmzoco2vz/N\u002Be34HBeMGQkJwPrUl9k15LF\u002B7ZHNtqot"
+    },
+    {
+      "fileId": "interop-caf\u00E9-standard",
+      "role": "video480p",
+      "index": 12,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "standard",
+        "salt": "MM6KYts6zMhoswpMyo4z_g",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgc3RhbmRhcmQgdmlkZW80ODBwIDEyIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAA0AAAANAAAAAAAAADswzopi2zrMyGizCkzKjjP\u002Blg9bGdje\u002BCwy2JxDWPm24muoCmzMd9KTgXCBDwxrMSvLmH7Lw0i08oj\u002BCUiCgokyfHsz3shMa\u002BrP7ziDY3SxsVou\u002BOhPuysUYR2pCtVFsn23rNQUd5YY"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "original",
+      "index": 0,
+      "chunkCount": 3,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIG9yaWdpbmFsIDAg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAQAAAAEAAAADAAAAAAAAADdtIg7LmSeaqFnplivoU3x6DHuWxOgTYAF7L7gmpHEEpMDL37zGsYnP1whxExka41AV5NMOInjpjxbr7ofD\u002BwOWegtt8Or57OAaPjNoE7twX3AZHk6RhBaqLP8CJqdAqvGaquw="
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "original",
+      "index": 1,
+      "chunkCount": 3,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIG9yaWdpbmFsIDEg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAQAAAAIAAAADAAAAAAAAADdtIg7LmSeaqFnplivoU3x6H3VterVIKnXVTbD2pHHGtCtaD9QTSAp4BP22KQwwiDoYILYnNMnB/oyBcNhFwnCrM655zVLFeOmm0ch0BqpKWHc9g187ObopZ3yOYgoMxXOZ8Cs="
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "original",
+      "index": 2,
+      "chunkCount": 3,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIG9yaWdpbmFsIDIg8J\u002BTtw==",
+      "payload": "T1JHQUVTR0MBAQAAAAMAAAADAAAAAAAAADdtIg7LmSeaqFnplivoU3x6OVMei1L5SGDcb4ztH3BnzTBchrvASbYcUAzG8vavne9cQ1yPTiPBZ1IsPCabp32QFaJ98JwkC5I5Eyqlo6pliPU2b7yzTKMfmRCdtHr01QuKchQ="
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "preview",
+      "index": 0,
+      "chunkCount": 1,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHByZXZpZXcgMCDwn5O3",
+      "payload": "T1JHQUVTR0MBAgAAAAEAAAABAAAAAAAAADZtIg7LmSeaqFnplivoU3x6bKuiEJGksy5p6axwxMZrHcL/zcpyw8eiNq7yUiVujTCZMED9N6w8bXAnwmUnJwygYeKdnKUQMilrxMITMQ0sH0GTfppW4Gmey0lXcDXbaRgtHA=="
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 0,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCAwIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAEAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6xZtZeP1xSHmhkvcsJDYtil9iW6N9lgmOrbkYPrwuwrgFBJCl5YDkwRwHfsy\u002B9iyhQh5z1I9R0zPDq65DGXtfmCBInzzCBRaOR5uUvz3OwazvGpdr"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 1,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCAxIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAIAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6zDQmdc\u002BbwxoUbIFHp5rQ\u002BcOQkN5gb3ZqDu67NB\u002BBAWJahwZpETAgTPS66OPKt/SfKyqfXvkWblzFtnZuxQXCRABbzsYOcJQgm2MNwrhqehj8wbvG"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 2,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCAyIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAMAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x69pQwyYTuph9u9l5IbD9aUhUVejS2bLhg5U0144738CDrEtNt7XdJlv0uSimFbO4N\u002BPRRKRKMo3np5HLFpNMovWJf7sj/dQgUo\u002B3v11FNMnI3AnxL"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 3,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCAzIPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAQAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x69FMtEYNTs7SBhjrFTae6k/NpX\u002BCu6J3v97qKlDGW7r\u002BkG3rq11TPSdNyypC9VwBbr/p7UoCe8Y6MHZdKMvJnTLFPvnCTo9HELq\u002BgY8wE3N6QIzmK"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 4,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCA0IPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAUAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6zlHN8ruQenMy5ZWCVUEMfBSqylP1WoJr3I2o4ZTW1GRZ2BsfIVMyYOkxDMBn4RkcXz6bggSlhuqrpEQ9iVvHfVz3xZ\u002BwOmWrGR06mc3pq6AUMmAY"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 5,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCA1IPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAYAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6AIjU\u002BaFhWuQPBDwaDLVIn7bWzFpaIrsU0jiwEI1zCYqLupNfU/LoQf1ixGnNspzIu/quiNaC9dBGevXYDIPXh2W7TpPXFgChjLWjlOtbSB86sATO"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 6,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCA2IPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAcAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6kbSSsdRZQA0W5H1JQVOZz7zlgcO4x0uaFZx\u002B2giuRNs4X\u002BqvcwgBSJsNBXkBDJev5NGSC71iY0SyW4b652RcI3THD2yycjIMrGhmgZpFaS74H8r4"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 7,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCA3IPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAgAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6ht3IfL0CbjM1PCMTJTASIjZPpLXN9P3C6gsBdjW252P5ambubx1oM5qv0GNG35jN\u002BvKR8c7u8NwHGxL7bpTJE\u002BfMb55hjz8Sbwj7s2TiaNX\u002BPmWt"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 8,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCA4IPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAkAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6UqlsMq6NKeg2bjWtDUkN4RtRpyZFECi\u002BRNcSL3DsImYt8kY\u002B7RRR7QoCIRwsoH4FX0EKcekHs4icOOI\u002BubuGrJLMPokRFuyFNSw7Et/pF56XBSI3"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 9,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCA5IPCfk7c=",
+      "payload": "T1JHQUVTR0MBAwAAAAoAAAANAAAAAAAAADhtIg7LmSeaqFnplivoU3x6DhYM80zDFlibpI3PlCm7lP5lvW3OQbD8hbknZsPTaZni9gM6uxgIxPmz\u002B0M0byS/NR8xg\u002Bi7Y0IKx4Pl7SZYCJouLFsVB20OXgQ2/ZehxtluNMvj"
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 10,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCAxMCDwn5O3",
+      "payload": "T1JHQUVTR0MBAwAAAAsAAAANAAAAAAAAADltIg7LmSeaqFnplivoU3x6FEeCGreBveVexc6ggKaa41tuupMTVHBFlJAYs4//lWRYE5nY47fVjc2hsYKwatXc70jWvNsIx\u002BLgLrldn\u002B4Rz16PChUIDj19eFKc4sRnO5\u002BryHQbDA=="
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 11,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCAxMSDwn5O3",
+      "payload": "T1JHQUVTR0MBAwAAAAwAAAANAAAAAAAAADltIg7LmSeaqFnplivoU3x6GgKTEL98x18zNGREyWGCHu\u002Bcev\u002BO5mNGfCmF1WjlYZc/p9b4W9Qor36V2tfxN1YWJbZk9lpKIAbAjwVzOkut5OnlpYsBSsjsrcEogZUXZalCewsOtQ=="
+    },
+    {
+      "fileId": "interop-caf\u00E9-custom",
+      "role": "video480p",
+      "index": 12,
+      "chunkCount": 13,
+      "encryption": {
+        "version": 1,
+        "mode": "custom",
+        "salt": "bSIOy5knmqhZ6ZYr6FN8eg",
+        "keyId": null
+      },
+      "plaintext": "RGVza3RvcCBGbHV0dGVyIGludGVyb3BlcmFiaWxpdHkgY3VzdG9tIHZpZGVvNDgwcCAxMiDwn5O3",
+      "payload": "T1JHQUVTR0MBAwAAAA0AAAANAAAAAAAAADltIg7LmSeaqFnplivoU3x6ZaxcvkNDJy1tutRYaaoe2vAXNiNCxCkhqcFqSpRXQPFickRuXk1wsqwv8YQ7UL8SehmjBHUPCifDUs2hy2X0sMhLjauGsQvTrixRmyp3wg8f3StBjw=="
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:dio/dio.dart';
+import 'package:material_loading_indicator/loading_indicator.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:organessonium/src/app.dart';
+import 'package:organessonium/src/models/organessonium_file.dart';
+import 'package:organessonium/src/services/discord_storage_service.dart';
+import 'package:organessonium/src/services/preview_load_coordinator.dart';
+import 'package:organessonium/src/state/app_state.dart';
+import 'package:organessonium/src/ui/preview/preview_image_return.dart';
+import 'package:organessonium/src/ui/widgets/file_item_card.dart';
+import 'package:organessonium/src/ui/preview/preview_screen.dart';
+
+class _PendingPreviewState extends AppState {
+  _PendingPreviewState(this.thumbnailPath);
+  final String thumbnailPath;
+  bool requestedOriginal = false;
+
+  @override
+  PreviewLoadHandle requestThumbnail(
+    OrganessoniumFile file, {
+    PreviewLoadPriority priority = PreviewLoadPriority.distant,
+    double order = double.maxFinite,
+    bool allowLocalSource = false,
+  }) => PreviewLoadHandle.completed(thumbnailPath);
+
+  final Completer<String> download = Completer<String>();
+  TransferProgress? reportProgress;
+
+  @override
+  Future<String> ensurePreviewCached(
+    OrganessoniumFile file, {
+    TransferProgress? onProgress,
+    CancelToken? cancelToken,
+    int? maxDownloadBytes,
+  }) {
+    requestedOriginal = true;
+    reportProgress = onProgress;
+    return download.future;
+  }
+}
+
+class _PendingFileDetails extends AppState {
+  final details = Completer<OrganessoniumFile>();
+
+  @override
+  Future<OrganessoniumFile> loadEntryDetails(OrganessoniumFile entry) =>
+      details.future;
+}
+
+void main() {
+  testWidgets('fallback preview shimmers in the size field until it loads', (
+    tester,
+  ) async {
+    final state = _PendingFileDetails();
+    addTearDown(state.dispose);
+    final file = OrganessoniumFile(
+      id: 'archive',
+      name: 'files.zip',
+      threadId: 'thread',
+      namesMessageId: 'message',
+      path: '/',
+      type: OrganessoniumEntryType.file,
+      sizeBytes: 0,
+      uploadedAt: DateTime.utc(2026),
+    );
+    await tester.pumpWidget(
+      AppScope(
+        notifier: state,
+        child: MaterialApp(home: PreviewScreen(file: file)),
+      ),
+    );
+    const label = 'Loading file size...';
+    final placeholder = find.byWidgetPredicate(
+      (widget) => widget is Semantics && widget.properties.label == label,
+    );
+    final box = find.descendant(
+      of: placeholder,
+      matching: find.byType(DecoratedBox),
+    );
+    expect(box, findsOneWidget);
+    expect(find.byType(LoadingIndicator), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text(label), findsNothing);
+    expect(find.text('0 B'), findsNothing);
+    final before = tester.widget<DecoratedBox>(box).decoration;
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(tester.widget<DecoratedBox>(box).decoration, isNot(before));
+    state.details.complete(file.copyWith(sizeBytes: 8192));
+    await tester.pump();
+    expect(find.text('8.0 KB'), findsOneWidget);
+    expect(placeholder, findsNothing);
+  });
+
+  testWidgets(
+    'photo expands from the card and keeps its thumbnail until decoded',
+    (tester) async {
+      final directory = Directory.systemTemp.createTempSync('preview_opening_');
+      final miniature = File('${directory.path}/photo.png');
+      miniature.writeAsBytesSync(
+        base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAABIAAAAgCAIAAACQHr+mAAAACXBIWXMAAAABAAAAAQBPJcTWAAAAH0lEQVR4nGP8y0AOYCFL16i2UW2j2ka1jWob1UYnbQCC2wF7OHfV2gAAAABJRU5ErkJggg==',
+        ),
+      );
+      final state = _PendingPreviewState(miniature.path);
+      addTearDown(() {
+        state.dispose();
+        directory.deleteSync(recursive: true);
+      });
+      final file = OrganessoniumFile(
+        id: 'image',
+        name: 'photo.png',
+        threadId: '',
+        namesMessageId: '',
+        path: '/',
+        type: OrganessoniumEntryType.file,
+        sizeBytes: 1024,
+        uploadedAt: DateTime.utc(2026),
+        mimeType: 'image/png',
+      );
+      await tester.pumpWidget(
+        AppScope(
+          notifier: state,
+          child: MaterialApp(
+            home: Scaffold(
+              body: Align(
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: 160,
+                  height: 190,
+                  child: Builder(
+                    builder: (context) => FileItemCard(
+                      file: file,
+                      onOpen: () =>
+                          Navigator.of(context).push(previewRoute(file: file)),
+                      onMore: () {},
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final photo = find.byType(RawImage);
+      for (var frame = 0; frame < 30 && photo.evaluate().isEmpty; frame++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      final thumb = tester.widget<RawImage>(photo).image!;
+      final start = tester.getRect(photo);
+      await tester.tap(find.text(file.name));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      final painter =
+          tester
+                  .widget<CustomPaint>(
+                    find.byWidgetPredicate(
+                      (widget) =>
+                          widget is CustomPaint &&
+                          widget.painter is PreviewImageFlightPainter,
+                    ),
+                  )
+                  .painter!
+              as PreviewImageFlightPainter;
+      expect(painter.image.isCloneOf(thumb), isTrue);
+      expect(painter.geometry.clip.height, greaterThan(start.height));
+      expect(state.requestedOriginal, isTrue);
+      expect(state.reportProgress, isNull);
+
+      await tester.pumpAndSettle();
+      final previewPhoto = find.descendant(
+        of: find.byType(PreviewScreen),
+        matching: photo,
+      );
+      expect(
+        tester.widget<RawImage>(previewPhoto).image!.isCloneOf(thumb),
+        isTrue,
+      );
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(LoadingIndicator), findsNothing);
+
+      state.download.complete(File('assets/images/logo.png').absolute.path);
+      for (var frame = 0; frame < 30; frame++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        expect(find.byType(LoadingIndicator), findsNothing);
+        final rendered = tester.widget<RawImage>(previewPhoto).image;
+        if (rendered != null && !rendered.isCloneOf(thumb)) break;
+      }
+      expect(
+        tester.widget<RawImage>(previewPhoto).image!.width,
+        greaterThan(thumb.width),
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+}

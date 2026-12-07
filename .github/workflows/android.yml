@@ -1,0 +1,121 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ANDROID_SERIAL: emulator-5554
+  RELEASE_APK: build/app/outputs/flutter-apk/app-release.apk
+
+jobs:
+  android:
+    name: Release APK and Android UI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    environment: ${{ github.repository == 'Matehfields/Organessonium-Mobile' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'android-discord' || 'android-smoke' }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install pinned Flutter and Android SDK components
+        run: |
+          git clone --depth 1 --branch 3.44.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 559ffa3f75e7402d65a8def9c28389a9b2e6fe42
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platform-tools' 'emulator' 'platforms;android-36' 'ndk;28.2.13676358' \
+            'system-images;android-35;google_apis;x86_64'
+
+      - name: Analyze locked dependencies and application code
+        run: |
+          flutter --disable-analytics
+          flutter config --jdk-dir "$JAVA_HOME"
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          flutter analyze --no-pub --no-fatal-infos
+          git diff --exit-code -- pubspec.lock
+
+      - name: Create a temporary APK signing key
+        run: |
+          umask 077
+          export ANDROID_CI_KEY_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$ANDROID_CI_KEY_PASSWORD"
+          store="$RUNNER_TEMP/android-ci.jks"
+          keytool -genkeypair -storetype PKCS12 -keystore "$store" \
+            -storepass:env ANDROID_CI_KEY_PASSWORD -alias android-ci \
+            -dname 'CN=Organessonium Android CI' -keyalg RSA -keysize 2048 -validity 30
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=android-ci\nkeyPassword=%s\n' \
+            "$store" "$ANDROID_CI_KEY_PASSWORD" "$ANDROID_CI_KEY_PASSWORD" > android/key.properties
+
+      - name: Compile and verify all standard Flutter Android ABIs
+        run: |
+          flutter build apk --release
+          git diff --exit-code -- pubspec.lock
+          python3 tool/ci/android_ui.py abi --apk "$RELEASE_APK"
+
+      - name: Start a fresh Pixel 4 emulator
+        run: |
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            --name organessonium-ci --package 'system-images;android-35;google_apis;x86_64' --device pixel_4
+          nohup "$ANDROID_HOME/emulator/emulator" @organessonium-ci -port 5554 \
+            -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect \
+            > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 180 adb wait-for-device
+          for attempt in {1..90}; do
+            if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::The Pixel 4 emulator did not finish booting"
+          exit 1
+
+      - name: Exercise the installed release UI
+        run: python3 tool/ci/android_ui.py smoke --apk "$RELEASE_APK"
+
+      - name: Verify real Discord uploads and downloads through the app
+        id: discord
+        if: github.repository == 'Matehfields/Organessonium-Mobile' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          ORGANESSONIUM_CI_BOT_TOKEN: ${{ secrets.ORGANESSONIUM_CI_BOT_TOKEN }}
+          ORGANESSONIUM_CI_GUILD_ID: ${{ secrets.ORGANESSONIUM_CI_GUILD_ID }}
+          ORGANESSONIUM_CI_RECOVERY: ${{ secrets.ORGANESSONIUM_CI_RECOVERY }}
+          ORGANESSONIUM_CI_RECOVERY_PASSWORD: ${{ secrets.ORGANESSONIUM_CI_RECOVERY_PASSWORD }}
+        run: |
+          if [ -z "$ORGANESSONIUM_CI_BOT_TOKEN" ]; then
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              echo "::error::Save ORGANESSONIUM_CI_BOT_TOKEN in the android-discord environment."
+              exit 1
+            fi
+            echo "::notice::Discord is awaiting its environment secret. This run verifies the release UI and APK only."
+            exit 0
+          fi
+          python3 tool/ci/android_ui.py discord
+          echo 'verified=true' >> "$GITHUB_OUTPUT"
+
+      - name: Save the verified release APK
+        if: success() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: android-release-${{ steps.discord.outputs.verified == 'true' && 'discord-verified' || 'ui-verified' }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7

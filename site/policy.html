@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Política de Privacidade do aplicativo Organessônium." data-i18n-attr="content:policyMetaDescription"/>
+    <meta property="og:type" content="article"/>
+    <meta property="og:title" content="Organessônium | Política de Privacidade" data-i18n-attr="content:policyDocumentTitle"/>
+    <meta property="og:description" content="Como o Organessônium trata dados no aplicativo Android." data-i18n-attr="content:policyMetaDescription"/>
+    <meta property="og:image" content="images/og.png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Organessônium | Política de Privacidade" data-i18n-attr="content:policyDocumentTitle"/>
+    <meta name="twitter:description" content="Como o Organessônium trata dados no aplicativo Android." data-i18n-attr="content:policyMetaDescription"/>
+    <meta name="twitter:image" content="images/og.png"/>
+    <title>Organessônium | Política de Privacidade</title>
+    <link rel="icon" type="image/png" href="images/logo.png"/>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body data-page="policy">
+<a class="skip-link" href="#policy-document" data-i18n="policySkip">Pular para a política</a>
+
+<header class="site-topbar">
+    <a class="site-brand" href="index.html#inicio" aria-label="Organessônium">
+        <span class="logo-omega">Ω</span>
+        <span>Organessônium</span>
+    </a>
+    <nav class="site-nav" aria-label="Seções do site" data-i18n-attr="aria-label:navLabel">
+        <a href="index.html#inicio" data-i18n="navHome">Início</a>
+        <a href="releases.html" data-i18n="navReleases">Releases</a>
+        <a class="active" href="policy.html" aria-current="page" data-i18n="navPrivacy">Política</a>
+    </nav>
+    <button id="language-toggle" class="language-toggle" type="button" aria-label="Alternar idioma">
+        <span data-i18n="languageButton">Português</span>
+    </button>
+    <button id="theme-toggle" class="theme-toggle-button" type="button" aria-label="Alternar tema" title="Alternar tema">
+        <span data-icon="dark_mode" data-size="17"></span>
+    </button>
+</header>
+
+<main class="policy-page">
+    <div class="policy-layout">
+        <aside class="policy-sidebar" aria-label="Tópicos da política" data-i18n-attr="aria-label:policySidebarLabel">
+            <div class="policy-sidebar-head">
+                <span class="policy-sidebar-kicker" data-i18n="policyOnPage">Nesta página</span>
+                <span class="policy-reading-time">
+                    <span data-icon="schedule" data-size="15"></span>
+                    <span data-i18n="policyReadingTime">9 min de leitura</span>
+                </span>
+            </div>
+            <div class="policy-progress-track" aria-hidden="true">
+                <span id="policy-reading-progress"></span>
+            </div>
+            <nav id="policy-toc" class="policy-toc" aria-label="Links rápidos para os tópicos" data-i18n-attr="aria-label:policyTocLabel">
+                <a class="active" href="#identificacao" aria-current="location"><span class="policy-toc-number">01</span><span data-i18n="policyToc1">Identificação e contato</span></a>
+                <a href="#finalidade"><span class="policy-toc-number">02</span><span data-i18n="policyToc2">Finalidade</span></a>
+                <a href="#dados-processados"><span class="policy-toc-number">03</span><span data-i18n="policyToc3">Dados processados</span></a>
+                <a href="#arquivos-manuais"><span class="policy-toc-number">04</span><span data-i18n="policyToc4">Arquivos manuais</span></a>
+                <a href="#backup-galeria"><span class="policy-toc-number">05</span><span data-i18n="policyToc5">Backup da galeria</span></a>
+                <a href="#metadados"><span class="policy-toc-number">06</span><span data-i18n="policyToc6">Metadados</span></a>
+                <a href="#configuracao-discord"><span class="policy-toc-number">07</span><span data-i18n="policyToc7">Discord e token</span></a>
+                <a href="#dados-locais"><span class="policy-toc-number">08</span><span data-i18n="policyToc8">Dados locais</span></a>
+                <a href="#segundo-plano"><span class="policy-toc-number">09</span><span data-i18n="policyToc9">Segundo plano</span></a>
+                <a href="#criptografia"><span class="policy-toc-number">10</span><span data-i18n="policyToc10">Criptografia</span></a>
+                <a href="#dados-legiveis"><span class="policy-toc-number">11</span><span data-i18n="policyToc11">Dados não criptografados</span></a>
+                <a href="#servicos-externos"><span class="policy-toc-number">12</span><span data-i18n="policyToc12">Serviços externos</span></a>
+                <a href="#retencao"><span class="policy-toc-number">13</span><span data-i18n="policyToc13">Retenção e exclusão</span></a>
+                <a href="#permissoes"><span class="policy-toc-number">14</span><span data-i18n="policyToc14">Permissões Android</span></a>
+                <a href="#analytics"><span class="policy-toc-number">15</span><span data-i18n="policyToc15">Analytics e publicidade</span></a>
+                <a href="#seguranca"><span class="policy-toc-number">16</span><span data-i18n="policyToc16">Segurança</span></a>
+                <a href="#direitos"><span class="policy-toc-number">17</span><span data-i18n="policyToc17">Direitos e escolhas</span></a>
+                <a href="#alteracoes"><span class="policy-toc-number">18</span><span data-i18n="policyToc18">Alterações</span></a>
+            </nav>
+        </aside>
+
+        <header class="policy-hero">
+            <span class="eyebrow" data-i18n="policyEyebrow">Privacidade e transparência</span>
+            <h1 data-i18n="policyTitle">Política de Privacidade</h1>
+            <p data-i18n="policyLead">Como o Organessônium trata dados quando você usa o aplicativo Android.</p>
+            <div class="policy-meta" aria-label="Informações da política" data-i18n-attr="aria-label:policyMetaLabel">
+                <span><span data-icon="description" data-size="16"></span><span data-i18n="policyPublicDocument">Documento público</span></span>
+                <span data-i18n="policyUpdated">Atualizada em 4 de setembro de 2026</span>
+            </div>
+        </header>
+
+        <article id="policy-document" class="policy-document">
+            <p class="policy-introduction" data-i18n="policyIntroduction">
+                Esta política descreve como o Organessônium trata dados quando você usa o aplicativo Android.
+                Ela foi elaborada a partir do comportamento atual do código-fonte do aplicativo.
+            </p>
+
+            <section id="identificacao" class="policy-section" data-policy-section data-i18n-html="policySection1">
+                <h2><span>01</span> Identificação e contato</h2>
+                <p>O Organessônium é um projeto publicado sob o nome público Matehfields.</p>
+                <ul class="policy-contact-list">
+                    <li><strong>Responsável pelo projeto:</strong> Mateus da Costa</li>
+                    <li><strong>Contato de privacidade:</strong> <a href="mailto:matehfields@gmail.com">matehfields@gmail.com</a></li>
+                </ul>
+            </section>
+
+            <section id="finalidade" class="policy-section" data-policy-section data-i18n-html="policySection2">
+                <h2><span>02</span> Finalidade do aplicativo</h2>
+                <p>
+                    O Organessônium permite organizar, enviar, baixar, visualizar e sincronizar arquivos usando um bot
+                    e uma estrutura Discord configurados pelo próprio usuário. O desenvolvedor não fornece um servidor
+                    de armazenamento próprio para os arquivos. O Discord atua como infraestrutura externa escolhida e
+                    configurada pelo usuário.
+                </p>
+            </section>
+
+            <section id="dados-processados" class="policy-section" data-policy-section data-i18n-html="policySection3">
+                <h2><span>03</span> Dados acessados e processados</h2>
+                <p>Dependendo das funções usadas, o aplicativo pode processar:</p>
+                <ul>
+                    <li>arquivos e documentos escolhidos manualmente pelo usuário;</li>
+                    <li>versões anteriores de arquivos preservadas quando o usuário escolhe substituir um arquivo;</li>
+                    <li>fotos e vídeos dos álbuns escolhidos para o Backup da galeria;</li>
+                    <li>nomes, tipos MIME, tamanhos, datas e relações entre arquivos e pastas;</li>
+                    <li>miniaturas de imagens e prévias de vídeo em 480p geradas pelo aplicativo;</li>
+                    <li>identificadores técnicos de arquivos, pastas, mensagens, threads, canais, fóruns, chunks e dispositivos sincronizados;</li>
+                    <li>nome e tipo do dispositivo usados para organizar sincronizações;</li>
+                    <li>configurações do bot, servidor, canais e fóruns Discord;</li>
+                    <li>token do bot informado pelo usuário;</li>
+                    <li>estados e progresso de uploads, downloads, exclusões e retomadas;</li>
+                    <li>registros locais de erro, que podem incluir nome ou identificador do item, mensagem de erro e stack trace.</li>
+                </ul>
+                <p>
+                    O aplicativo não acessa contatos, SMS, histórico de chamadas, localização precisa, microfone ou
+                    câmera por meio de permissões próprias.
+                </p>
+            </section>
+
+            <section id="arquivos-manuais" class="policy-section" data-policy-section data-i18n-html="policySection4">
+                <h2><span>04</span> Arquivos enviados manualmente</h2>
+                <p>
+                    O usuário escolhe arquivos pelo seletor de documentos do Android. O seletor pode fornecer ao
+                    aplicativo acesso temporário ao item escolhido. O arquivo é copiado para uma área privada temporária
+                    quando necessário, preparado, criptografado conforme a seção 10 e enviado ao Discord configurado.
+                    A seleção manual não depende de acesso amplo à biblioteca de áudio, fotos ou vídeos.
+                </p>
+                <p>
+                    Ao encontrar um arquivo de mesmo nome na pasta de destino, o usuário pode manter ambos, ignorar o
+                    novo arquivo ou substituir o existente. A substituição preserva a versão anterior no histórico,
+                    que permite abrir, baixar ou restaurar essas versões.
+                </p>
+            </section>
+
+            <section id="backup-galeria" class="policy-section" data-policy-section data-i18n-html="policySection5">
+                <h2><span>05</span> Backup automático de fotos e vídeos</h2>
+                <p>
+                    O Backup da galeria é opcional e começa somente após ação afirmativa do usuário. Quando ativado, o
+                    aplicativo pode acessar fotos e vídeos dos álbuns escolhidos, detectar novas mídias e colocá-las na
+                    fila de envio, inclusive por trabalho periódico em segundo plano sujeito às limitações do Android.
+                </p>
+                <p>
+                    Antes de solicitar acesso à galeria, o aplicativo informa quais mídias serão acessadas, que novos
+                    itens poderão ser detectados em segundo plano e que o destino é o Discord configurado pelo usuário.
+                    Nada é enviado pelo Backup da galeria enquanto esse recurso estiver desativado. O usuário pode pausar
+                    ou desativar o recurso e pode negar a permissão sem perder o upload manual.
+                </p>
+            </section>
+
+            <section id="metadados" class="policy-section" data-policy-section data-i18n-html="policySection6">
+                <h2><span>06</span> Metadados e estrutura de pastas</h2>
+                <p>
+                    Para permitir listagem e navegação, o Organessônium envia ao canal de metadados do Discord informações
+                    estruturais como nome do arquivo ou pasta, tipo MIME, tamanho, datas, identificadores, relações
+                    <code>folderId</code> e <code>parentFolderId</code>, IDs de mensagens e threads, referências de chunks
+                    e prévias, favorito, cor de pasta, tipo de dispositivo e descritores de criptografia.
+                </p>
+                <p>
+                    O histórico de versões também mantém esses metadados estruturais e as referências aos conteúdos
+                    anteriores no Discord. Eles seguem as mesmas regras de legibilidade descritas na seção 11; os
+                    conteúdos de cada versão mantêm seu formato de criptografia original.
+                </p>
+                <p>
+                    Índices binários chamados de seriais também contêm informações estruturais de pastas e seus filhos.
+                    Esses seriais possuem verificação SHA-256 para detectar alterações ou corrupção, mas não são
+                    criptografados atualmente.
+                </p>
+            </section>
+
+            <section id="configuracao-discord" class="policy-section" data-policy-section data-i18n-html="policySection7">
+                <h2><span>07</span> Configuração e token do Discord</h2>
+                <p>
+                    O usuário fornece o token de um bot Discord e identifica ou permite localizar os canais e fóruns
+                    utilizados. O token é armazenado por <code>flutter_secure_storage</code>, que usa o armazenamento
+                    seguro oferecido pela plataforma. O token é enviado ao Discord para autenticar chamadas REST e,
+                    quando a presença do bot está ativa, para autenticar a conexão com o Discord Gateway.
+                </p>
+                <p>
+                    IDs e nomes de canais, preferências e outras configurações não secretas são armazenados localmente em
+                    banco SQLite. O Organessônium não envia o token a um servidor próprio do desenvolvedor. Como toda
+                    credencial de bot, ele deve ser mantido em segredo e revogado no Discord se houver suspeita de exposição.
+                </p>
+            </section>
+
+            <section id="dados-locais" class="policy-section" data-policy-section data-i18n-html="policySection8">
+                <h2><span>08</span> Dados armazenados localmente</h2>
+                <p>O aplicativo mantém, conforme necessário:</p>
+                <ul>
+                    <li>token do bot e chaves personalizadas no armazenamento seguro da plataforma;</li>
+                    <li>preferências, IDs, nomes de canais, filas e índices em banco SQLite privado;</li>
+                    <li>checkpoints de transferências em arquivos JSON privados e gravados de forma atômica;</li>
+                    <li>seriais, miniaturas, prévias, cópias offline e arquivos temporários em diretórios locais do aplicativo;</li>
+                    <li>downloads, chaves de recuperação exportadas e alguns logs de diagnóstico em pastas públicas escolhidas ou destinadas a exportação.</li>
+                </ul>
+                <p>
+                    Os logs são limitados em tamanho e não são enviados automaticamente a um serviço de analytics ou crash
+                    reporting. Eles podem, porém, conter nomes ou IDs de arquivos e detalhes técnicos de erros. O usuário
+                    deve revisar um log antes de compartilhá-lo.
+                </p>
+            </section>
+
+            <section id="segundo-plano" class="policy-section" data-policy-section data-i18n-html="policySection9">
+                <h2><span>09</span> Transferências e processamento em segundo plano</h2>
+                <p>
+                    Uploads e downloads iniciados pelo usuário podem manter uma notificação persistente do Android enquanto
+                    há trabalho ativo. O aplicativo salva checkpoints para que uma interrupção não seja marcada como
+                    conclusão. Se o Android aplicar o limite de tempo de um serviço <code>dataSync</code>, o serviço encerra
+                    a execução em primeiro plano e a transferência não terminal é marcada como recuperável.
+                </p>
+                <p>
+                    O backup automático usa trabalho periódico do Android e respeita as opções de backup, tipos de mídia,
+                    rede, bateria e pausa configuradas. Reiniciar o aparelho não inicia indiscriminadamente um upload em
+                    serviço de primeiro plano.
+                </p>
+            </section>
+
+            <section id="criptografia" class="policy-section" data-policy-section data-i18n-html="policySection10">
+                <h2><span>10</span> Criptografia</h2>
+                <p>
+                    Para novos uploads, o Organessônium criptografa antes do envio os bytes do arquivo original, cada chunk,
+                    miniaturas de imagem e chunks de prévia de vídeo em 480p. O formato atual usa AES-256-GCM, com nonce novo
+                    para cada payload e autenticação do cabeçalho. A chave de cada arquivo é derivada com HKDF-SHA256 a partir
+                    de uma chave mestre, do <code>fileId</code> e de um salt aleatório por arquivo.
+                </p>
+                <p>Existem dois modos:</p>
+                <ol>
+                    <li>
+                        <strong>Padrão:</strong> a chave mestre é derivada de uma identidade estável embutida no protocolo.
+                        Esse modo facilita a interoperabilidade, mas essa identidade não é um segredo do usuário. Portanto,
+                        o modo padrão não deve ser descrito como ponta a ponta, zero knowledge ou inacessível ao desenvolvedor.
+                    </li>
+                    <li>
+                        <strong>Personalizado:</strong> a chave mestre é derivada da senha do usuário com Argon2id, usando
+                        salt aleatório, e fica no armazenamento seguro do dispositivo. Arquivos de recuperação exportados
+                        contêm material sensível e devem ser protegidos pelo usuário.
+                    </li>
+                </ol>
+                <p>
+                    O aplicativo não envia a senha ou a chave mestre personalizada ao Discord. O desenvolvedor não possui
+                    um serviço de custódia ou recuperação dessas chaves. Sem a senha, o material de recuperação ou uma cópia
+                    da chave armazenada no dispositivo, dados no modo personalizado podem se tornar irrecuperáveis.
+                </p>
+            </section>
+
+            <section id="dados-legiveis" class="policy-section" data-policy-section data-i18n-html="policySection11">
+                <h2><span>11</span> Informações que não são criptografadas pelo aplicativo</h2>
+                <p>
+                    Os metadados estruturais descritos na seção 6 e os seriais de pastas são enviados em texto ou formato
+                    binário legível pelo bot e pela infraestrutura do Discord. Isso pode revelar nomes, tipos, tamanhos,
+                    datas e organização dos arquivos, embora os bytes dos novos payloads estejam criptografados.
+                </p>
+                <p>
+                    Entradas antigas sem descritor de criptografia podem continuar no formato legado em texto simples. A
+                    criptografia de transporte HTTPS/TLS ainda é usada nas comunicações com o Discord, mas não substitui a
+                    criptografia dos payloads.
+                </p>
+            </section>
+
+            <section id="servicos-externos" class="policy-section" data-policy-section data-i18n-html="policySection12">
+                <h2><span>12</span> Serviços externos e compartilhamento</h2>
+                <p>
+                    O Discord recebe as requisições de API, metadados e anexos enviados pelo bot. Também pode receber
+                    informações normais de conexão, como endereço IP e dados técnicos necessários ao serviço. O tratamento
+                    realizado pelo Discord está sujeito aos termos, políticas, retenção e medidas de segurança do próprio Discord.
+                </p>
+                <p>
+                    Quando o usuário escolhe abrir ou compartilhar um arquivo com outro aplicativo, o aplicativo de destino
+                    também passa a tratar esse conteúdo. O link público do projeto no GitHub e a política de privacidade podem
+                    ser abertos no navegador por ação do usuário. O Organessônium não incorpora Firebase, Analytics,
+                    Crashlytics, AdMob, Sentry ou SDK de publicidade e atribuição.
+                </p>
+            </section>
+
+            <section id="retencao" class="policy-section" data-policy-section data-i18n-html="policySection13">
+                <h2><span>13</span> Retenção e exclusão</h2>
+                <p>
+                    Dados privados locais permanecem enquanto o aplicativo estiver instalado ou até serem limpos pelas
+                    funções disponíveis. Caches e temporários podem ser substituídos ou removidos durante o uso. Downloads,
+                    logs exportados e arquivos de recuperação em armazenamento público permanecem até o usuário apagá-los.
+                </p>
+                <p>
+                    As versões anteriores preservadas ao substituir um arquivo permanecem no Discord, junto com seus
+                    anexos, prévias e metadados, até a exclusão do arquivo. Restaurar uma versão anterior não apaga as
+                    demais: a versão que era atual também passa a fazer parte do histórico.
+                </p>
+                <p>
+                    Quando o usuário apaga um arquivo ou pasta pelo Organessônium, o aplicativo solicita a exclusão das
+                    threads e anexos da versão atual e de todas as versões anteriores antes de remover o metadado
+                    correspondente no Discord. A operação de pasta pode ocorrer em fila e ser retomada em caso de falha.
+                    O item é ocultado localmente durante a exclusão. O Discord pode manter cópias temporárias ou backups
+                    conforme suas próprias políticas e obrigações.
+                </p>
+                <p>Desinstalar o Organessônium normalmente remove os dados privados do aplicativo, mas não remove automaticamente:</p>
+                <ul>
+                    <li>arquivos, metadados, canais ou mensagens já enviados ao Discord;</li>
+                    <li>downloads e outros arquivos exportados para pastas públicas;</li>
+                    <li>chaves de recuperação exportadas;</li>
+                    <li>logs copiados para armazenamento público.</li>
+                </ul>
+                <p>
+                    Para remover dados remotos após a desinstalação, o usuário deve reinstalar e configurar o aplicativo ou
+                    administrar diretamente o servidor Discord e o bot.
+                </p>
+            </section>
+
+            <section id="permissoes" class="policy-section" data-policy-section data-i18n-html="policySection14">
+                <h2><span>14</span> Permissões Android</h2>
+                <p>O aplicativo pode solicitar:</p>
+                <ul>
+                    <li><strong>Internet e estado da rede:</strong> conexão com as APIs e CDN do Discord e aplicação de restrições de rede;</li>
+                    <li><strong>Fotos e vídeos:</strong> somente para o Backup da galeria, após ativação explícita;</li>
+                    <li><strong>Notificações:</strong> mostrar progresso de uploads/downloads e estado do backup;</li>
+                    <li><strong>Serviço em primeiro plano de sincronização:</strong> manter transferências iniciadas pelo usuário visíveis e em andamento quando permitido pelo Android;</li>
+                    <li><strong>Inicialização concluída e wake lock:</strong> reagendamento seguro do trabalho periódico pelo WorkManager;</li>
+                    <li><strong>Armazenamento legado:</strong> compatibilidade limitada a versões antigas do Android.</li>
+                </ul>
+            </section>
+
+            <section id="analytics" class="policy-section" data-policy-section data-i18n-html="policySection15">
+                <h2><span>15</span> Analytics, publicidade e venda de dados</h2>
+                <p>
+                    O código atual não contém analytics, publicidade, rastreamento de atribuição ou crash reporting externo.
+                    O desenvolvedor não vende dados pessoais. O uso das funcionalidades solicitadas pelo usuário pode
+                    envolver a transmissão de dados ao Discord ou a aplicativos escolhidos pelo próprio usuário. Essa
+                    transmissão é necessária para executar as funções solicitadas e não constitui venda de dados.
+                </p>
+            </section>
+
+            <section id="seguranca" class="policy-section" data-policy-section data-i18n-html="policySection16">
+                <h2><span>16</span> Segurança e limitações</h2>
+                <p>
+                    São utilizadas conexões HTTPS/WSS, armazenamento seguro da plataforma para segredos, criptografia
+                    autenticada para novos payloads e gravação atômica de checkpoints. Nenhum sistema é imune a falhas. A
+                    segurança também depende do dispositivo, da senha e chave escolhidas, da proteção do token do bot, das
+                    permissões do servidor Discord e da disponibilidade do serviço externo.
+                </p>
+            </section>
+
+            <section id="direitos" class="policy-section" data-policy-section data-i18n-html="policySection17">
+                <h2><span>17</span> Direitos e escolhas do usuário</h2>
+                <p>
+                    O usuário pode deixar de usar o backup, revogar permissões Android, apagar arquivos pelo aplicativo,
+                    administrar diretamente o servidor Discord, limpar dados locais ou desinstalar o aplicativo. Solicitações
+                    relacionadas ao desenvolvedor ou ao projeto, dúvidas sobre esta política ou exercício de direitos
+                    aplicáveis devem ser encaminhadas ao contato de privacidade indicado na seção 1.
+                </p>
+            </section>
+
+            <section id="alteracoes" class="policy-section" data-policy-section data-i18n-html="policySection18">
+                <h2><span>18</span> Alterações desta política</h2>
+                <p>
+                    Esta política pode ser atualizada quando o funcionamento do aplicativo, os serviços externos ou os
+                    requisitos aplicáveis mudarem. A data de atualização no início do documento será revisada, e alterações
+                    relevantes deverão acompanhar a versão publicada do aplicativo e da página pública.
+                </p>
+            </section>
+        </article>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-signature">
+        <span data-i18n="footerMade">Feito por</span>
+        <strong class="site-footer-author">Matehfields</strong>
+        <span aria-hidden="true">·</span>
+        <span>2026</span>
+    </div>
+    <nav class="site-footer-links" aria-label="Navegação do rodapé" data-i18n-attr="aria-label:policyFooterLabel">
+        <a href="index.html#inicio" data-i18n="navHome">Início</a>
+        <a href="releases.html" data-i18n="navReleases">Releases</a>
+    </nav>
+</footer>
+
+<script src="js/icons.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

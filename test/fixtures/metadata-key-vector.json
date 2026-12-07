@@ -1,0 +1,7 @@
+{
+  "password": " café 📷 ",
+  "salt": "AAECAwQFBgcICQoLDA0ODw==",
+  "derivedKey": "0VU4Ml4e6klEWg7YY2T+c/2rAtUwsCmyvlPrK2kAYy0=",
+  "recovery": "T0VLMQEgAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh++gGhPdEuBXOfN5kyfNB7JLOQT0sRx8sCcc62rpKwtxA==",
+  "protectedRecovery": "T0VLMgEACSfAAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaG1tO5GHYcnb3XqC3adj8cYQFwgEsHfN4DWiJS9/vmEbpSW0U7/udQmOceXgX9I2yMA=="
+}

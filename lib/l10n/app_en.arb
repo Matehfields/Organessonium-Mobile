@@ -1,0 +1,2841 @@
+{
+  "@@locale": "en",
+  "appName": "Organessônium",
+  "@appName": {
+    "description": "Text for app name in app identity and the About and feedback screens."
+  },
+  "about": "About",
+  "@about": {
+    "description": "Drawer entry and title of the app information screen."
+  },
+  "reportBug": "Report a bug",
+  "@reportBug": {
+    "description": "Text for report bug in app identity and the About and feedback screens."
+  },
+  "reportPromptTitle": "Found a problem?",
+  "@reportPromptTitle": {
+    "description": "Text for report prompt title in app identity and the About and feedback screens."
+  },
+  "reportPromptBody": "Would you like to tell the creator of Organessônium what happened?",
+  "@reportPromptBody": {
+    "description": "Text for report prompt body in app identity and the About and feedback screens."
+  },
+  "reportPromptAccept": "Report a problem",
+  "@reportPromptAccept": {
+    "description": "Text for report prompt accept in app identity and the About and feedback screens."
+  },
+  "reportPromptDismiss": "Not now",
+  "@reportPromptDismiss": {
+    "description": "Text for report prompt dismiss in app identity and the About and feedback screens."
+  },
+  "bugReportDescription": "Describe what happened and how to reproduce the problem.",
+  "@bugReportDescription": {
+    "description": "Text for bug report description in app identity and the About and feedback screens."
+  },
+  "bugReportRequired": "Describe the problem to continue.",
+  "@bugReportRequired": {
+    "description": "Text for bug report required in app identity and the About and feedback screens."
+  },
+  "openReportEmail": "Open email",
+  "@openReportEmail": {
+    "description": "Text for open report email in app identity and the About and feedback screens."
+  },
+  "couldNotOpenReportEmail": "Could not open an email app. Copy your description and send it to the address above.",
+  "@couldNotOpenReportEmail": {
+    "description": "Text for could not open report email in app identity and the About and feedback screens."
+  },
+  "madeBy": "Made by",
+  "@madeBy": {
+    "description": "Existing author credit shown in About. Preserve the branded English wording."
+  },
+  "github": "GitHub",
+  "@github": {
+    "description": "Text for github in app identity and the About and feedback screens."
+  },
+  "couldNotOpenGithub": "Could not open GitHub.",
+  "@couldNotOpenGithub": {
+    "description": "Text for could not open github in app identity and the About and feedback screens."
+  },
+  "privacyPolicy": "Privacy policy",
+  "@privacyPolicy": {
+    "description": "Text for privacy policy in app identity and the About and feedback screens."
+  },
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "description": "Text for version label in app identity and the About and feedback screens.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "App version as reported by the installed package."
+      }
+    }
+  },
+  "buildLabel": "Build {build}",
+  "@buildLabel": {
+    "description": "Text for build label in app identity and the About and feedback screens.",
+    "placeholders": {
+      "build": {
+        "type": "String",
+        "description": "Build number as reported by the installed package."
+      }
+    }
+  },
+  "couldNotOpenPrivacyPolicy": "Could not open the privacy policy.",
+  "@couldNotOpenPrivacyPolicy": {
+    "description": "Text for could not open privacy policy in app identity and the About and feedback screens."
+  },
+  "openingApp": "Opening Organessônium...",
+  "@openingApp": {
+    "description": "Text for opening app in startup and Discord setup."
+  },
+  "loadingLibrary": "Loading library...",
+  "@loadingLibrary": {
+    "description": "Text for loading library in startup and Discord setup."
+  },
+  "connectingBot": "Connecting to bot...",
+  "@connectingBot": {
+    "description": "Text for connecting bot in startup and Discord setup."
+  },
+  "setupSubtitle": "Configure the Discord connection to get started",
+  "@setupSubtitle": {
+    "description": "Text for setup subtitle in startup and Discord setup."
+  },
+  "setupTokenRecovery": "The saved bot token could not be read. Enter the token again to reconnect to Discord.",
+  "@setupTokenRecovery": {
+    "description": "Discord setup message when Android cannot decrypt the saved token."
+  },
+  "setupNext": "Next",
+  "@setupNext": {
+    "description": "Text for setup next in startup and Discord setup."
+  },
+  "setupSecurity": "Security",
+  "@setupSecurity": {
+    "description": "Text for setup security in startup and Discord setup."
+  },
+  "botToken": "Bot token",
+  "@botToken": {
+    "description": "Text for bot token in startup and Discord setup."
+  },
+  "showToken": "Show token",
+  "@showToken": {
+    "description": "Text for show token in startup and Discord setup."
+  },
+  "hideToken": "Hide token",
+  "@hideToken": {
+    "description": "Text for hide token in startup and Discord setup."
+  },
+  "namesChannelId": "Channel ID",
+  "@namesChannelId": {
+    "description": "Text for names channel id in startup and Discord setup."
+  },
+  "appsForumId": "Forum ID",
+  "@appsForumId": {
+    "description": "Text for apps forum id in startup and Discord setup."
+  },
+  "foldersForumId": "Folders forum ID",
+  "@foldersForumId": {
+    "description": "Text for folders forum id in startup and Discord setup."
+  },
+  "serialChannelId": "Serial channel ID",
+  "@serialChannelId": {
+    "description": "Text for serial channel id in startup and Discord setup."
+  },
+  "namesChannelName": "Channel name",
+  "@namesChannelName": {
+    "description": "Text for names channel name in startup and Discord setup."
+  },
+  "appsForumName": "Forum name",
+  "@appsForumName": {
+    "description": "Text for apps forum name in startup and Discord setup."
+  },
+  "foldersForumName": "Folders forum name",
+  "@foldersForumName": {
+    "description": "Text for folders forum name in startup and Discord setup."
+  },
+  "serialChannelName": "Serial channel name",
+  "@serialChannelName": {
+    "description": "Text for serial channel name in startup and Discord setup."
+  },
+  "namesHint": "Text channel for the folder lookup index",
+  "@namesHint": {
+    "description": "Text for names hint in startup and Discord setup."
+  },
+  "forumHint": "Forum channel used to store files",
+  "@forumHint": {
+    "description": "Text for forum hint in startup and Discord setup."
+  },
+  "foldersForumHint": "Forum channel with one metadata index per folder",
+  "@foldersForumHint": {
+    "description": "Text for folders forum hint in startup and Discord setup."
+  },
+  "serialHint": "Text channel for the binary folder indexes",
+  "@serialHint": {
+    "description": "Text for serial hint in startup and Discord setup."
+  },
+  "namesNameHint": "Name of the text channel that locates folder indexes",
+  "@namesNameHint": {
+    "description": "Text for names name hint in startup and Discord setup."
+  },
+  "forumNameHint": "Default: files. Name of the forum channel that stores files",
+  "@forumNameHint": {
+    "description": "Text for forum name hint in startup and Discord setup."
+  },
+  "foldersForumNameHint": "Default: folders. Name of the forum channel that stores folder indexes",
+  "@foldersForumNameHint": {
+    "description": "Text for folders forum name hint in startup and Discord setup."
+  },
+  "serialNameHint": "Default: serial. Name of the text channel that stores folder serials",
+  "@serialNameHint": {
+    "description": "Text for serial name hint in startup and Discord setup."
+  },
+  "tokenHint": "Developer Portal -> Your App -> Bot -> Reset Token",
+  "@tokenHint": {
+    "description": "Text for token hint in startup and Discord setup."
+  },
+  "connect": "Connect",
+  "@connect": {
+    "description": "Text for connect in startup and Discord setup."
+  },
+  "demoMode": "Preview with demo data",
+  "@demoMode": {
+    "description": "Text for demo mode in startup and Discord setup."
+  },
+  "guideLink": "How to create the bot",
+  "@guideLink": {
+    "description": "Text for guide link in startup and Discord setup."
+  },
+  "guideCopied": "Guide link copied.",
+  "@guideCopied": {
+    "description": "Text for guide copied in startup and Discord setup."
+  },
+  "requiredField": "Required field",
+  "@requiredField": {
+    "description": "Text for required field in startup and Discord setup."
+  },
+  "guideOpenError": "Could not open the guide.",
+  "@guideOpenError": {
+    "description": "Text for guide open error in startup and Discord setup."
+  },
+  "manualChannelIds": "Enter IDs manually",
+  "@manualChannelIds": {
+    "description": "Text for manual channel ids in startup and Discord setup."
+  },
+  "manualChannelNames": "Enter names manually",
+  "@manualChannelNames": {
+    "description": "Text for manual channel names in startup and Discord setup."
+  },
+  "channelIds": "IDs",
+  "@channelIds": {
+    "description": "Text for channel ids in startup and Discord setup."
+  },
+  "channelNames": "Names",
+  "@channelNames": {
+    "description": "Text for channel names in startup and Discord setup."
+  },
+  "automaticChannels": "The app will find the \"names\", \"files\", \"folders\" and \"serial\" channels automatically.",
+  "@automaticChannels": {
+    "description": "Explains automatic Discord discovery. Keep the literal Discord channel names."
+  },
+  "channelsNotFoundTitle": "Channels not found",
+  "@channelsNotFoundTitle": {
+    "description": "Text for channels not found title in startup and Discord setup."
+  },
+  "channelsNotFoundMessage": "I could not find the \"names\", \"files\", \"folders\" and \"serial\" channels in the bot server. If they use different names, enter the IDs or names manually. If they do not exist yet, the bot can create them for you.",
+  "@channelsNotFoundMessage": {
+    "description": "Recovery instructions when Discord discovery fails. Keep the literal channel names."
+  },
+  "createChannels": "Create channels",
+  "@createChannels": {
+    "description": "Text for create channels in startup and Discord setup."
+  },
+  "channelsCreated": "Channels configured successfully.",
+  "@channelsCreated": {
+    "description": "Text for channels created in startup and Discord setup."
+  },
+  "files": "Files",
+  "@files": {
+    "description": "Text for files in file navigation, search and file creation."
+  },
+  "file": "File",
+  "@file": {
+    "description": "Text for file in file navigation, search and file creation."
+  },
+  "recent": "Recent",
+  "@recent": {
+    "description": "Text for recent in file navigation, search and file creation."
+  },
+  "devices": "Devices",
+  "@devices": {
+    "description": "Text for devices in file navigation, search and file creation."
+  },
+  "favorites": "Favorites",
+  "@favorites": {
+    "description": "Text for favorites in file navigation, search and file creation."
+  },
+  "noFavorites": "No favorites",
+  "@noFavorites": {
+    "description": "Text for no favorites in file navigation, search and file creation."
+  },
+  "noFavoritesMessage": "Files and folders marked as favorites will appear here.",
+  "@noFavoritesMessage": {
+    "description": "Text for no favorites message in file navigation, search and file creation."
+  },
+  "noDevices": "No synchronized folders",
+  "@noDevices": {
+    "description": "Text for no devices in file navigation, search and file creation."
+  },
+  "noDevicesMessage": "Folders synchronized from this phone or computer will appear here.",
+  "@noDevicesMessage": {
+    "description": "Text for no devices message in file navigation, search and file creation."
+  },
+  "refreshDevices": "Refresh folders",
+  "@refreshDevices": {
+    "description": "Text for refresh devices in file navigation, search and file creation."
+  },
+  "refresh": "Refresh",
+  "@refresh": {
+    "description": "Text for refresh in file navigation, search and file creation."
+  },
+  "transfers": "Transfers",
+  "@transfers": {
+    "description": "Text for transfers in file navigation, search and file creation."
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Text for settings in file navigation, search and file creation."
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Text for search in file navigation, search and file creation."
+  },
+  "searchDrive": "Search Organessônium",
+  "@searchDrive": {
+    "description": "Text for search drive in file navigation, search and file creation."
+  },
+  "menu": "Menu",
+  "@menu": {
+    "description": "Text for menu in file navigation, search and file creation."
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Text for back in file navigation, search and file creation."
+  },
+  "backToRoot": "Back to root",
+  "@backToRoot": {
+    "description": "Text for back to root in file navigation, search and file creation."
+  },
+  "moreOptions": "More options",
+  "@moreOptions": {
+    "description": "Text for more options in file navigation, search and file creation."
+  },
+  "uploadFile": "Upload file",
+  "@uploadFile": {
+    "description": "Text for upload file in file navigation, search and file creation."
+  },
+  "uploadOrCreate": "Add",
+  "@uploadOrCreate": {
+    "description": "Text for upload or create in file navigation, search and file creation."
+  },
+  "offlineView": "No internet - offline view",
+  "@offlineView": {
+    "description": "Text for offline view in file navigation, search and file creation."
+  },
+  "uploadedCount": "{count, plural, =0{{count} files uploaded.} =1{{count} file uploaded.} other{{count} files uploaded.}}",
+  "@uploadedCount": {
+    "description": "Text for uploaded count in file navigation, search and file creation.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "duplicateFilesTitle": "Duplicate files",
+  "@duplicateFilesTitle": {
+    "description": "Text for duplicate files title in file navigation, search and file creation."
+  },
+  "duplicateFilesMessage": "This name already exists in the destination folder or selection. Replace keeps the previous content in version history.",
+  "@duplicateFilesMessage": {
+    "description": "Text for duplicate files message in file navigation, search and file creation."
+  },
+  "keepBothFiles": "Keep both",
+  "@keepBothFiles": {
+    "description": "Text for keep both files in file navigation, search and file creation."
+  },
+  "ignoreDuplicateFiles": "{count, plural, =0{Ignore files} =1{Ignore file} other{Ignore files}}",
+  "@ignoreDuplicateFiles": {
+    "description": "Text for ignore duplicate files in file navigation, search and file creation.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "replaceDuplicateFiles": "{count, plural, =0{Replace files} =1{Replace file} other{Replace files}}",
+  "@replaceDuplicateFiles": {
+    "description": "Text for replace duplicate files in file navigation, search and file creation.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "noFiles": "Nothing here",
+  "@noFiles": {
+    "description": "Text for no files in file navigation, search and file creation."
+  },
+  "noResults": "No results",
+  "searchCoveragePartial": "Some folders are still missing from the search index.",
+  "@searchCoveragePartial": {
+    "description": "Displayed when the local search index has incomplete folder coverage."
+  },
+  "libraryCountsPartial": "Partial totals",
+  "@libraryCountsPartial": {
+    "description": "Displayed alongside the library counters when a folder is missing or unreadable."
+  },
+  "@noResults": {
+    "description": "Text for no results in file navigation, search and file creation."
+  },
+  "noFilesMessage": "Pull to refresh or use the upload button.",
+  "@noFilesMessage": {
+    "description": "Text for no files message in file navigation, search and file creation."
+  },
+  "emptyLibraryTitle": "A place for your files",
+  "@emptyLibraryTitle": {
+    "description": "Text for empty library title in file navigation, search and file creation."
+  },
+  "emptyLibraryMessage": "Use the + button to upload your first file or create a folder.",
+  "@emptyLibraryMessage": {
+    "description": "Text for empty library message in file navigation, search and file creation."
+  },
+  "emptyFolderTitle": "This folder is empty",
+  "@emptyFolderTitle": {
+    "description": "Text for empty folder title in file navigation, search and file creation."
+  },
+  "emptyFolderMessage": "Use the + button to upload a file or create a subfolder.",
+  "@emptyFolderMessage": {
+    "description": "Text for empty folder message in file navigation, search and file creation."
+  },
+  "noResultsMessage": "Try another name or return to root.",
+  "@noResultsMessage": {
+    "description": "Text for no results message in file navigation, search and file creation."
+  },
+  "createFolder": "New folder",
+  "@createFolder": {
+    "description": "Text for create folder in file navigation, search and file creation."
+  },
+  "createMarkdownFile": "New Markdown file",
+  "@createMarkdownFile": {
+    "description": "Text for create markdown file in file navigation, search and file creation."
+  },
+  "markdownFileName": "File name",
+  "@markdownFileName": {
+    "description": "Text for markdown file name in file navigation, search and file creation."
+  },
+  "markdownContent": "Content",
+  "@markdownContent": {
+    "description": "Text for markdown content in file navigation, search and file creation."
+  },
+  "untitledMarkdownFile": "untitled.md",
+  "@untitledMarkdownFile": {
+    "description": "Suggested file name for a new Markdown document. Keep the .md extension."
+  },
+  "name": "Name",
+  "@name": {
+    "description": "Text for name in file navigation, search and file creation."
+  },
+  "date": "Date",
+  "@date": {
+    "description": "Text for date in file navigation, search and file creation."
+  },
+  "size": "Size",
+  "@size": {
+    "description": "Text for size in file navigation, search and file creation."
+  },
+  "type": "Type",
+  "@type": {
+    "description": "Text for type in file navigation, search and file creation."
+  },
+  "sort": "Sort",
+  "@sort": {
+    "description": "Text for sort in file navigation, search and file creation."
+  },
+  "grid": "Grid",
+  "@grid": {
+    "description": "Text for grid in file navigation, search and file creation."
+  },
+  "list": "List",
+  "@list": {
+    "description": "Text for list in file navigation, search and file creation."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Text for cancel in file navigation, search and file creation."
+  },
+  "create": "Create",
+  "@create": {
+    "description": "Text for create in file navigation, search and file creation."
+  },
+  "folder": "Folder",
+  "@folder": {
+    "description": "Text for folder in file navigation, search and file creation."
+  },
+  "filesInside": "Files inside (including subfolders)",
+  "@filesInside": {
+    "description": "Text for files inside in file navigation, search and file creation."
+  },
+  "openFolder": "Open folder",
+  "@openFolder": {
+    "description": "Text for open folder in file navigation, search and file creation."
+  },
+  "preview": "Preview",
+  "@preview": {
+    "description": "Action that opens a file inside Organessônium."
+  },
+  "details": "Details",
+  "@details": {
+    "description": "Text for details in file navigation, search and file creation."
+  },
+  "downloadToDownloads": "Download to Downloads",
+  "@downloadToDownloads": {
+    "description": "Text for download to downloads in file navigation, search and file creation."
+  },
+  "savedToDownloads": "Item saved to Downloads/Organessonium.",
+  "@savedToDownloads": {
+    "description": "Text for saved to downloads in file navigation, search and file creation."
+  },
+  "share": "Share",
+  "@share": {
+    "description": "Text for share in file navigation, search and file creation."
+  },
+  "sendCopy": "Send a copy",
+  "@sendCopy": {
+    "description": "Text for send copy in file navigation, search and file creation."
+  },
+  "addToStarred": "Add to \"Starred\"",
+  "@addToStarred": {
+    "description": "Text for add to starred in file navigation, search and file creation."
+  },
+  "removeFromStarred": "Remove from \"Starred\"",
+  "@removeFromStarred": {
+    "description": "Text for remove from starred in file navigation, search and file creation."
+  },
+  "makeAvailableOfflineAction": "Make available offline",
+  "@makeAvailableOfflineAction": {
+    "description": "Text for make available offline action in file navigation, search and file creation."
+  },
+  "viewInformation": "View information",
+  "@viewInformation": {
+    "description": "Text for view information in file navigation, search and file creation."
+  },
+  "rename": "Rename",
+  "@rename": {
+    "description": "Text for rename in file navigation, search and file creation."
+  },
+  "changeFolderColor": "Change folder color",
+  "@changeFolderColor": {
+    "description": "Text for change folder color in file navigation, search and file creation."
+  },
+  "hexColor": "Hex color",
+  "@hexColor": {
+    "description": "Text for hex color in file navigation, search and file creation."
+  },
+  "invalidHexColor": "Use 6 digits, such as #8AB4F8",
+  "@invalidHexColor": {
+    "description": "Text for invalid hex color in file navigation, search and file creation."
+  },
+  "red": "Red",
+  "@red": {
+    "description": "Text for red in file navigation, search and file creation."
+  },
+  "green": "Green",
+  "@green": {
+    "description": "Text for green in file navigation, search and file creation."
+  },
+  "blue": "Blue",
+  "@blue": {
+    "description": "Text for blue in file navigation, search and file creation."
+  },
+  "move": "Move",
+  "@move": {
+    "description": "Text for move in file navigation, search and file creation."
+  },
+  "moveHere": "Move here",
+  "@moveHere": {
+    "description": "Text for move here in file navigation, search and file creation."
+  },
+  "rootFolder": "Root",
+  "@rootFolder": {
+    "description": "Text for root folder in file navigation, search and file creation."
+  },
+  "noFoldersHere": "No folders here",
+  "@noFoldersHere": {
+    "description": "Text for no folders here in file navigation, search and file creation."
+  },
+  "chooseDestinationFolder": "Choose the destination folder",
+  "@chooseDestinationFolder": {
+    "description": "Text for choose destination folder in file navigation, search and file creation."
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Text for delete in selection, trash and item actions."
+  },
+  "moveToTrashAction": "Move to trash",
+  "@moveToTrashAction": {
+    "description": "Text for move to trash action in selection, trash and item actions."
+  },
+  "trash": "Trash",
+  "@trash": {
+    "description": "Text for trash in selection, trash and item actions."
+  },
+  "restore": "Restore",
+  "@restore": {
+    "description": "Text for restore in selection, trash and item actions."
+  },
+  "permanentlyDelete": "Delete permanently",
+  "@permanentlyDelete": {
+    "description": "Text for permanently delete in selection, trash and item actions."
+  },
+  "emptyTrashAction": "Empty trash",
+  "@emptyTrashAction": {"description": "Permanently delete all items in Trash"},
+  "trashEmpty": "Trash is empty",
+  "@trashEmpty": {
+    "description": "Text for trash empty in selection, trash and item actions."
+  },
+  "restoreParentFirst": "Restore the folder from the trash root first.",
+  "@restoreParentFirst": {
+    "description": "Text for restore parent first in selection, trash and item actions."
+  },
+  "alreadyInTrash": "This item is already in trash.",
+  "@alreadyInTrash": {
+    "description": "Text for already in trash in selection, trash and item actions."
+  },
+  "trashConfirmation": "{count, plural, =0{{count} items will be moved to trash and can be restored.} =1{{count} item will be moved to trash and can be restored.} other{{count} items will be moved to trash and can be restored.}}",
+  "@trashConfirmation": {
+    "description": "Text for trash confirmation in selection, trash and item actions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "permanentDeletionConfirmation": "{count, plural, =0{{count} items, including the contents of selected folders, will be permanently deleted. This cannot be undone.} =1{{count} item, including the contents of selected folders, will be permanently deleted. This cannot be undone.} other{{count} items, including the contents of selected folders, will be permanently deleted. This cannot be undone.}}",
+  "@permanentDeletionConfirmation": {
+    "description": "Text for permanent deletion confirmation in selection, trash and item actions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "selectedCount": "{count, plural, =0{{count} items selected} =1{{count} item selected} other{{count} items selected}}",
+  "@selectedCount": {
+    "description": "Text for selected count in selection, trash and item actions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "selectAll": "Select all",
+  "@selectAll": {
+    "description": "Text for select all in selection, trash and item actions."
+  },
+  "copy": "Copy",
+  "@copy": {
+    "description": "Text for copy in selection, trash and item actions."
+  },
+  "copyHere": "Copy here",
+  "@copyHere": {
+    "description": "Text for copy here in selection, trash and item actions."
+  },
+  "chooseCopyDestination": "Choose where to create the copy",
+  "@chooseCopyDestination": {
+    "description": "Text for choose copy destination in selection, trash and item actions."
+  },
+  "makeAvailableOffline": "Make available offline",
+  "@makeAvailableOffline": {
+    "description": "Text for make available offline in selection, trash and item actions."
+  },
+  "removeOfflineAvailability": "Remove offline availability",
+  "@removeOfflineAvailability": {
+    "description": "Text for remove offline availability in selection, trash and item actions."
+  },
+  "addToFavorites": "Add to favorites",
+  "@addToFavorites": {
+    "description": "Text for add to favorites in selection, trash and item actions."
+  },
+  "removeFromFavorites": "Remove from favorites",
+  "@removeFromFavorites": {
+    "description": "Text for remove from favorites in selection, trash and item actions."
+  },
+  "availableOffline": "Available offline",
+  "@availableOffline": {
+    "description": "Text for available offline in selection, trash and item actions."
+  },
+  "selectedFilesOnly": "This action is available only for files.",
+  "@selectedFilesOnly": {
+    "description": "Text for selected files only in selection, trash and item actions."
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Text for save in selection, trash and item actions."
+  },
+  "deleteItem": "Delete item?",
+  "@deleteItem": {
+    "description": "Text for delete item in selection, trash and item actions."
+  },
+  "deleteSelectedMessage": "{count, plural, =0{{count} items will be removed.} =1{{count} item will be removed.} other{{count} items will be removed.}}",
+  "@deleteSelectedMessage": {
+    "description": "Text for delete selected message in selection, trash and item actions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "deleteFolderMessage": "The folder and its files will be removed.",
+  "@deleteFolderMessage": {
+    "description": "Text for delete folder message in selection, trash and item actions."
+  },
+  "deleteFileMessage": "The file will be removed from Discord and local cache.",
+  "@deleteFileMessage": {
+    "description": "Text for delete file message in selection, trash and item actions."
+  },
+  "destinationFolder": "Destination folder",
+  "@destinationFolder": {
+    "description": "Text for destination folder in selection, trash and item actions."
+  },
+  "deletedCountInTransfers": "{count, plural, =0{{count} items deleted. Progress is in Transfers.} =1{{count} item deleted. Progress is in Transfers.} other{{count} items deleted. Progress is in Transfers.}}",
+  "@deletedCountInTransfers": {
+    "description": "Text for deleted count in transfers in selection, trash and item actions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "connection": "Connection",
+  "@connection": {
+    "description": "Text for connection in app settings and encryption preferences."
+  },
+  "preferences": "Preferences",
+  "@preferences": {
+    "description": "Text for preferences in app settings and encryption preferences."
+  },
+  "appSettings": "App settings",
+  "@appSettings": {
+    "description": "Text for app settings in app settings and encryption preferences."
+  },
+  "performance": "Performance and resources",
+  "@performance": {
+    "description": "Text for performance in app settings and encryption preferences."
+  },
+  "performanceMode": "Performance mode",
+  "@performanceMode": {
+    "description": "Text for performance mode in app settings and encryption preferences."
+  },
+  "performanceAutomatic": "Automatic",
+  "@performanceAutomatic": {
+    "description": "Text for performance automatic in app settings and encryption preferences."
+  },
+  "performanceMinimum": "Minimum",
+  "@performanceMinimum": {
+    "description": "Text for performance minimum in app settings and encryption preferences."
+  },
+  "performanceStandard": "Standard",
+  "@performanceStandard": {
+    "description": "Text for performance standard in app settings and encryption preferences."
+  },
+  "performanceBalanced": "Balanced",
+  "@performanceBalanced": {
+    "description": "Text for performance balanced in app settings and encryption preferences."
+  },
+  "performanceFull": "Full",
+  "@performanceFull": {
+    "description": "Text for performance full in app settings and encryption preferences."
+  },
+  "performanceManual": "Manual",
+  "@performanceManual": {
+    "description": "Text for performance manual in app settings and encryption preferences."
+  },
+  "performanceCurrentProfile": "Current profile: {profile}",
+  "@performanceCurrentProfile": {
+    "description": "Text for performance current profile in app settings and encryption preferences.",
+    "placeholders": {
+      "profile": {
+        "type": "String",
+        "description": "Localized name of a performance profile."
+      }
+    }
+  },
+  "performanceBaseProfile": "Base profile: {profile}",
+  "@performanceBaseProfile": {
+    "description": "Text for performance base profile in app settings and encryption preferences.",
+    "placeholders": {
+      "profile": {
+        "type": "String",
+        "description": "Localized name of a performance profile."
+      }
+    }
+  },
+  "performanceDetectedRam": "Detected RAM: {ram}",
+  "@performanceDetectedRam": {
+    "description": "Text for performance detected ram in app settings and encryption preferences.",
+    "placeholders": {
+      "ram": {
+        "type": "String",
+        "description": "Formatted amount of RAM, including the unit."
+      }
+    }
+  },
+  "performanceAdvanced": "Advanced",
+  "@performanceAdvanced": {
+    "description": "Text for performance advanced in app settings and encryption preferences."
+  },
+  "performanceSummary": "The app adjusts simultaneous tasks and cache to your phone.",
+  "@performanceSummary": {
+    "description": "Text for performance summary in app settings and encryption preferences."
+  },
+  "performanceMeasuring": "Starting with conservative limits.",
+  "@performanceMeasuring": {
+    "description": "Text for performance measuring in app settings and encryption preferences."
+  },
+  "performanceReady": "Adjusted for this device.",
+  "@performanceReady": {
+    "description": "Text for performance ready in app settings and encryption preferences."
+  },
+  "performanceConstrained": "Prioritizing smooth navigation right now.",
+  "@performanceConstrained": {
+    "description": "Text for performance constrained in app settings and encryption preferences."
+  },
+  "performanceNetworkLimited": "Reducing simultaneous tasks for this connection.",
+  "@performanceNetworkLimited": {
+    "description": "Text for performance network limited in app settings and encryption preferences."
+  },
+  "performanceOffline": "Offline. Local browsing is still available.",
+  "@performanceOffline": {
+    "description": "Text for performance offline in app settings and encryption preferences."
+  },
+  "performanceRestoreAutomatic": "Restore automatic",
+  "@performanceRestoreAutomatic": {
+    "description": "Text for performance restore automatic in app settings and encryption preferences."
+  },
+  "performanceManualLimits": "Manual mode sets the number of concurrent upload and download parts. Preparation and new file transfers follow the device budget.",
+  "@performanceManualLimits": {
+    "description": "Text for performance manual limits in app settings and encryption preferences."
+  },
+  "performanceEffectiveLimits": "Current limits · {uploads, plural, =0{{uploads} upload parts} =1{{uploads} upload part} other{{uploads} upload parts}} · {downloads, plural, =0{{downloads} download parts} =1{{downloads} download part} other{{downloads} download parts}} · {previews, plural, =0{{previews} thumbnails} =1{{previews} thumbnail} other{{previews} thumbnails}} · {prefetch, plural, =0{{prefetch} prefetched chunks} =1{{prefetch} prefetched chunk} other{{prefetch} prefetched chunks}}",
+  "@performanceEffectiveLimits": {
+    "description": "Text for performance effective limits in app settings and encryption preferences.",
+    "placeholders": {
+      "uploads": {
+        "type": "int",
+        "description": "Effective number of simultaneous uploads."
+      },
+      "downloads": {
+        "type": "int",
+        "description": "Effective number of simultaneous downloads."
+      },
+      "previews": {
+        "type": "int",
+        "description": "Effective number of simultaneous thumbnail loads."
+      },
+      "prefetch": {
+        "type": "int",
+        "description": "Effective number of video chunks loaded ahead."
+      }
+    }
+  },
+  "keepPreviewThumbnails": "Keep thumbnails loaded",
+  "@keepPreviewThumbnails": {
+    "description": "Text for keep preview thumbnails in app settings and encryption preferences."
+  },
+  "keepPreviewThumbnailsDescription": "Retain offscreen thumbnails when memory allows.",
+  "@keepPreviewThumbnailsDescription": {
+    "description": "Text for keep preview thumbnails description in app settings and encryption preferences."
+  },
+  "cacheAndData": "Cache and data",
+  "@cacheAndData": {
+    "description": "Text for cache and data in app settings and encryption preferences."
+  },
+  "fileProtection": "File protection",
+  "@fileProtection": {
+    "description": "Text for file protection in app settings and encryption preferences."
+  },
+  "standardProtection": "Standard",
+  "@standardProtection": {
+    "description": "Text for standard protection in app settings and encryption preferences."
+  },
+  "standardProtectionDescription": "Managed automatically by Organessônium. The selection protects newly published data.",
+  "@standardProtectionDescription": {
+    "description": "Text for standard protection description in app settings and encryption preferences."
+  },
+  "customProtection": "Custom key",
+  "@customProtection": {
+    "description": "Text for custom protection in app settings and encryption preferences."
+  },
+  "customProtectionDescription": "To use another device's key, import its recovery file. Repeating the password creates a different key. The selection protects newly published data.",
+  "@customProtectionDescription": {
+    "description": "Text for custom protection description in app settings and encryption preferences."
+  },
+  "customKeyWarningTitle": "Protect your key",
+  "@customKeyWarningTitle": {
+    "description": "Text for custom key warning title in app settings and encryption preferences."
+  },
+  "customKeyWarningMessage": "Files protected with a custom key can only be decrypted with that key. Organessônium keeps no copy outside this device or on the server. If you lose it, reinstall the app, or change devices without exporting it, the files cannot be recovered.",
+  "@customKeyWarningMessage": {
+    "description": "Text for custom key warning message in app settings and encryption preferences."
+  },
+  "customKeyConfirmation": "I understand that losing the key makes the files unrecoverable.",
+  "@customKeyConfirmation": {
+    "description": "Text for custom key confirmation in app settings and encryption preferences."
+  },
+  "passphrase": "Secret passphrase",
+  "@passphrase": {
+    "description": "Text for passphrase in app settings and encryption preferences."
+  },
+  "confirmPassphrase": "Confirm passphrase",
+  "@confirmPassphrase": {
+    "description": "Text for confirm passphrase in app settings and encryption preferences."
+  },
+  "passphraseMismatch": "The passphrases do not match.",
+  "@passphraseMismatch": {
+    "description": "Text for passphrase mismatch in app settings and encryption preferences."
+  },
+  "enableCustomProtection": "Enable custom key",
+  "@enableCustomProtection": {
+    "description": "Text for enable custom protection in app settings and encryption preferences."
+  },
+  "importRecoveryKey": "Import key",
+  "@importRecoveryKey": {
+    "description": "Text for import recovery key in app settings and encryption preferences."
+  },
+  "exportRecoveryKey": "Export recovery key",
+  "@exportRecoveryKey": {
+    "description": "Text for export recovery key in app settings and encryption preferences."
+  },
+  "discordHttpFailure": "Discord returned HTTP {status}.",
+  "@discordHttpFailure": {
+    "description": "A Discord HTTP failure with a status and optional Discord error code.",
+    "placeholders": { "status": { "type": "String" } }
+  },
+  "recoveryKeyWarning": "This legacy recovery file contains an unencrypted key. Anyone with the file can use the key. After importing, export a password-protected copy.",
+  "invalidRecoveryFile": "The recovery file or password has an invalid format.",
+  "@invalidRecoveryFile": {"description": "Error for an unsupported or malformed key recovery file."},
+  "invalidRecoveryPassword": "Incorrect password or damaged recovery file.",
+  "@invalidRecoveryPassword": {"description": "Error when the protected recovery file fails authentication."},
+  "@recoveryKeyWarning": {
+    "description": "Text for recovery key warning in app settings and encryption preferences."
+  },
+  "customKeyImported": "Custom key imported.",
+  "@customKeyImported": {
+    "description": "Text for custom key imported in app settings and encryption preferences."
+  },
+  "customKeyEnabled": "Custom key enabled.",
+  "@customKeyEnabled": {
+    "description": "Text for custom key enabled in app settings and encryption preferences."
+  },
+  "customKeyUnavailable": "No custom key is available.",
+  "@customKeyUnavailable": {
+    "description": "Text for custom key unavailable in app settings and encryption preferences."
+  },
+  "newBotToken": "New bot token",
+  "@newBotToken": {
+    "description": "Text for new bot token in app settings and encryption preferences."
+  },
+  "metadataChannelId": "Metadata channel ID",
+  "@metadataChannelId": {
+    "description": "Text for metadata channel id in app settings and encryption preferences."
+  },
+  "filesForumId": "Files forum ID",
+  "@filesForumId": {
+    "description": "Text for files forum id in app settings and encryption preferences."
+  },
+  "test": "Test",
+  "@test": {
+    "description": "Text for test in app settings and encryption preferences."
+  },
+  "previews": "Previews",
+  "@previews": {
+    "description": "Text for previews in app settings and encryption preferences."
+  },
+  "previewsDescription": "Images, PDFs and text when cached",
+  "@previewsDescription": {
+    "description": "Text for previews description in app settings and encryption preferences."
+  },
+  "previewLoadConcurrency": "Preview loading: {count} at a time",
+  "@previewLoadConcurrency": {
+    "description": "Text for preview load concurrency in app settings and encryption preferences.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "previewLoadConcurrencyDescription": "Visible items have priority, including while scrolling.",
+  "@previewLoadConcurrencyDescription": {
+    "description": "Text for preview load concurrency description in app settings and encryption preferences."
+  },
+  "videoPreviewQuality": "In-app video quality",
+  "generateVideoPreviews480p": "Generate 480p video previews",
+  "@generateVideoPreviews480p": {"description":"Setting for generating video previews for new uploads."},
+  "generateVideoPreviews480pDescription": "Generate a 480p copy during manual uploads and gallery sync.",
+  "@generateVideoPreviews480pDescription": {"description":"Explains when the upload preview is generated."},
+  "@videoPreviewQuality": {
+    "description": "Text for video preview quality in app settings and encryption preferences."
+  },
+  "videoPrefetchChunks": "Video chunks to prefetch",
+  "@videoPrefetchChunks": {
+    "description": "Text for video prefetch chunks in app settings and encryption preferences."
+  },
+  "videoPrefetchDescription": "0 downloads only what is needed. Applies to the next videos, within the RAM limit.",
+  "@videoPrefetchDescription": {
+    "description": "Text for video prefetch description in app settings and encryption preferences."
+  },
+  "videoPreviewLow": "480p",
+  "@videoPreviewLow": {
+    "description": "Text for video preview low in app settings and encryption preferences."
+  },
+  "videoPreviewOriginal": "Original",
+  "@videoPreviewOriginal": {
+    "description": "Text for video preview original in app settings and encryption preferences."
+  },
+  "videoPreviewQualityDescription": "Uses the 480p version by default to save data.",
+  "@videoPreviewQualityDescription": {
+    "description": "Text for video preview quality description in app settings and encryption preferences."
+  },
+  "loadingPreview": "Loading preview",
+  "@loadingPreview": {
+    "description": "Text for loading preview in app settings and encryption preferences."
+  },
+  "clearPreviewCache": "Clear preview cache",
+  "@clearPreviewCache": {
+    "description": "Text for clear preview cache in app settings and encryption preferences."
+  },
+  "clearPreviewCacheDescription": "Deletes temporary files downloaded for previews.",
+  "@clearPreviewCacheDescription": {
+    "description": "Text for clear preview cache description in app settings and encryption preferences."
+  },
+  "previewCacheCleared": "Preview cache cleared.",
+  "@previewCacheCleared": {
+    "description": "Text for preview cache cleared in app settings and encryption preferences."
+  },
+  "previewCacheSize": "Current cache: {size}",
+  "@previewCacheSize": {
+    "description": "Text for preview cache size in app settings and encryption preferences.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "Formatted file or cache size, including the unit."
+      }
+    }
+  },
+  "parallelDownloads": "Parallel downloads: {count}",
+  "@parallelDownloads": {
+    "description": "Text for parallel downloads in app settings and encryption preferences.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "readyConfig": "Configuration ready",
+  "@readyConfig": {
+    "description": "Text for ready config in app settings and encryption preferences."
+  },
+  "pendingConfig": "Configuration pending",
+  "indexAuditTitle": "Index audit",
+  "uploadStalled": "The upload stopped making progress. Retry to continue from the saved transfer.",
+  "@uploadStalled": {"description":"Recoverable error when a running upload stops making progress."},
+  "@indexAuditTitle": {"description": "Heading of the server index verification report."},
+  "indexAuditRun": "Check now",
+  "@indexAuditRun": {"description": "Button to request the server index audit."},
+  "indexAuditRunning": "Checking server indexes and files…",
+  "@indexAuditRunning": {"description": "Status while the server index audit is running."},
+  "indexAuditEmpty": "Waiting for the first check.",
+  "@indexAuditEmpty": {"description": "Status before the first audit completes."},
+  "indexAuditFolders": "Verified folders",
+  "@indexAuditFolders": {"description": "Label for the count of verified folder IDs."},
+  "indexAuditFiles": "Registered files",
+  "@indexAuditFiles": {"description": "Label for the count of distinct file IDs in the metadata."},
+  "indexAuditPayloads": "Files with located data",
+  "@indexAuditPayloads": {"description": "Label for files whose original attachment references are all present."},
+  "indexAuditDuplicates": "Duplicate records",
+  "@indexAuditDuplicates": {"description": "Label for repeated metadata IDs."},
+  "indexAuditDestinations": "Inconsistent destinations",
+  "@indexAuditDestinations": {"description": "Label for mismatches between folder IDs and destination threads."},
+  "indexAuditOrphans": "Orphaned references",
+  "@indexAuditOrphans": {"description": "Label for records without a corresponding folder, file or attachment."},
+  "indexAuditSerials": "Mismatched or missing serials",
+  "@indexAuditSerials": {"description": "Label for serials that do not match the metadata registry."},
+  "indexAuditUnverified": "Unverified records",
+  "@indexAuditUnverified": {"description": "Label for records that could not be verified."},
+  "indexAuditPending": "Pending operations",
+  "@indexAuditPending": {"description": "Label for interrupted or unfinished operations."},
+  "indexAuditJournal": "Discord count for the technical journal",
+  "@indexAuditJournal": {"description": "Label for the Discord message count in the technical storage journal."},
+  "@pendingConfig": {
+    "description": "Text for pending config in app settings and encryption preferences."
+  },
+  "connectionValidated": "Connection validated.",
+  "@connectionValidated": {
+    "description": "Text for connection validated in app settings and encryption preferences."
+  },
+  "configSaved": "Configuration saved.",
+  "@configSaved": {
+    "description": "Text for config saved in app settings and encryption preferences."
+  },
+  "appearance": "Appearance",
+  "@appearance": {
+    "description": "Text for appearance in app settings and encryption preferences."
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Text for theme in app settings and encryption preferences."
+  },
+  "system": "System",
+  "@system": {
+    "description": "Text for system in app settings and encryption preferences."
+  },
+  "light": "Light",
+  "@light": {
+    "description": "Text for light in app settings and encryption preferences."
+  },
+  "dark": "Dark",
+  "@dark": {
+    "description": "Text for dark in app settings and encryption preferences."
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Text for language in app settings and encryption preferences."
+  },
+  "portuguese": "Portuguese",
+  "@portuguese": {
+    "description": "Text for portuguese in app settings and encryption preferences."
+  },
+  "english": "English",
+  "@english": {
+    "description": "Text for english in app settings and encryption preferences."
+  },
+  "automaticBackup": "Automatic backup",
+  "@automaticBackup": {
+    "description": "Text for automatic backup in app settings and encryption preferences."
+  },
+  "synchronization": "Sync",
+  "@synchronization": {
+    "description": "Text for synchronization in app settings and encryption preferences."
+  },
+  "automaticBackupDisabled": "Automatic backup: off",
+  "@automaticBackupDisabled": {
+    "description": "Text for automatic backup disabled in app settings and encryption preferences."
+  },
+  "automaticBackupActive": "Automatic backup: active",
+  "@automaticBackupActive": {
+    "description": "Text for automatic backup active in app settings and encryption preferences."
+  },
+  "automaticBackupPaused": "Automatic backup: paused",
+  "@automaticBackupPaused": {
+    "description": "Text for automatic backup paused in app settings and encryption preferences."
+  },
+  "enableAutomaticBackup": "Enable automatic backup",
+  "@enableAutomaticBackup": {
+    "description": "Text for enable automatic backup in gallery backup settings and status."
+  },
+  "backupPrivacyNotice": "When enabled, Organessônium detects new photos and videos from your chosen albums in the background and uploads them to the Discord server you configured. Nothing is uploaded while backup is disabled.",
+  "@backupPrivacyNotice": {
+    "description": "Text for backup privacy notice in gallery backup settings and status."
+  },
+  "backupPhotos": "Back up photos",
+  "@backupPhotos": {
+    "description": "Text for backup photos in gallery backup settings and status."
+  },
+  "backupVideos": "Back up videos",
+  "@backupVideos": {
+    "description": "Text for backup videos in gallery backup settings and status."
+  },
+  "wifiOnly": "Wi-Fi only",
+  "@wifiOnly": {
+    "description": "Text for wifi only in gallery backup settings and status."
+  },
+  "chargingOnly": "Only while charging",
+  "@chargingOnly": {
+    "description": "Text for charging only in gallery backup settings and status."
+  },
+  "backgroundSync": "Sync in the background",
+  "@backgroundSync": {
+    "description": "Text for background sync in gallery backup settings and status."
+  },
+  "backgroundSyncDescription": "Android will periodically try to resume the queue.",
+  "@backgroundSyncDescription": {
+    "description": "Text for background sync description in gallery backup settings and status."
+  },
+  "startWithSystem": "Try to start with the system",
+  "@startWithSystem": {
+    "description": "Text for start with system in gallery backup settings and status."
+  },
+  "startWithSystemDescription": "WorkManager reschedules backup after reboot, subject to manufacturer limits.",
+  "@startWithSystemDescription": {
+    "description": "Text for start with system description in gallery backup settings and status."
+  },
+  "progressNotifications": "Show progress notifications",
+  "@progressNotifications": {
+    "description": "Text for progress notifications in gallery backup settings and status."
+  },
+  "chooseAlbums": "Choose albums/folders",
+  "@chooseAlbums": {
+    "description": "Text for choose albums in gallery backup settings and status."
+  },
+  "selectedAlbums": "{count, plural, =0{All albums} =1{{count} album selected} other{{count} albums selected}}",
+  "@selectedAlbums": {
+    "description": "Text for selected albums in gallery backup settings and status.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "syncNow": "Sync now",
+  "@syncNow": {
+    "description": "Text for sync now in gallery backup settings and status."
+  },
+  "pauseBackup": "Pause backup",
+  "@pauseBackup": {
+    "description": "Text for pause backup in gallery backup settings and status."
+  },
+  "resumeBackup": "Resume backup",
+  "@resumeBackup": {
+    "description": "Text for resume backup in gallery backup settings and status."
+  },
+  "resumeTransfer": "Resume transfer",
+  "@resumeTransfer": {
+    "description": "Text for resume transfer in gallery backup settings and status."
+  },
+  "clearFailedQueue": "Clear failed queue",
+  "@clearFailedQueue": {
+    "description": "Text for clear failed queue in gallery backup settings and status."
+  },
+  "advancedSettings": "Advanced settings",
+  "@advancedSettings": {
+    "description": "Text for advanced settings in gallery backup settings and status."
+  },
+  "improveBackground": "Improve background operation",
+  "@improveBackground": {
+    "description": "Text for improve background in gallery backup settings and status."
+  },
+  "improveBackgroundDescription": "Some Android devices restrict background tasks. Allowing unrestricted battery use is optional and can make backup more reliable.",
+  "@improveBackgroundDescription": {
+    "description": "Text for improve background description in gallery backup settings and status."
+  },
+  "openBatterySettings": "Open battery settings",
+  "@openBatterySettings": {
+    "description": "Text for open battery settings in gallery backup settings and status."
+  },
+  "openAppSettings": "Open app settings",
+  "@openAppSettings": {
+    "description": "Text for open app settings in gallery backup settings and status."
+  },
+  "sent": "Uploaded",
+  "@sent": {
+    "description": "Text for sent in gallery backup settings and status."
+  },
+  "pending": "Pending",
+  "@pending": {
+    "description": "Text for pending in gallery backup settings and status."
+  },
+  "withError": "Failed",
+  "@withError": {
+    "description": "Text for with error in gallery backup settings and status."
+  },
+  "syncStatusIdle": "Waiting for the next sync.",
+  "@syncStatusIdle": {
+    "description": "Text for sync status idle in gallery backup settings and status."
+  },
+  "noSyncItems": "No items found in this list.",
+  "@noSyncItems": {
+    "description": "Text for no sync items in gallery backup settings and status."
+  },
+  "skipped": "Skipped",
+  "@skipped": {
+    "description": "Text for skipped in gallery backup settings and status."
+  },
+  "retryAttempt": "attempt {count}",
+  "@retryAttempt": {
+    "description": "Text for retry attempt in gallery backup settings and status.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "backupDisabled": "Disabled",
+  "@backupDisabled": {
+    "description": "Text for backup disabled in gallery backup settings and status."
+  },
+  "backupActive": "Active",
+  "@backupActive": {
+    "description": "Text for backup active in gallery backup settings and status."
+  },
+  "backupPaused": "Paused",
+  "@backupPaused": {
+    "description": "Text for backup paused in gallery backup settings and status."
+  },
+  "backupScanning": "Checking new media...",
+  "@backupScanning": {
+    "description": "Text for backup scanning in gallery backup settings and status."
+  },
+  "backupUploading": "Uploading",
+  "@backupUploading": {
+    "description": "Text for backup uploading in gallery backup settings and status."
+  },
+  "backupUploadingCount": "Uploading {position}/{total}",
+  "@backupUploadingCount": {
+    "description": "Text for backup uploading count in gallery backup settings and status.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "One-based position of the current item."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "backupActivities": "Synchronization files",
+  "@backupActivities": {
+    "description": "Text for backup activities in gallery backup settings and status."
+  },
+  "expandActivities": "View all files",
+  "@expandActivities": {
+    "description": "Text for expand activities in gallery backup settings and status."
+  },
+  "retryIn": "Resuming in {seconds}s",
+  "@retryIn": {
+    "description": "Text for retry in in gallery backup settings and status.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining duration in whole seconds."
+      }
+    }
+  },
+  "waitingWifi": "Waiting for Wi-Fi",
+  "@waitingWifi": {
+    "description": "Text for waiting wifi in gallery backup settings and status."
+  },
+  "waitingNetwork": "Waiting for network",
+  "@waitingNetwork": {
+    "description": "Text for waiting network in gallery backup settings and status."
+  },
+  "waitingCharger": "Waiting for charger",
+  "@waitingCharger": {
+    "description": "Text for waiting charger in gallery backup settings and status."
+  },
+  "backupError": "Error",
+  "@backupError": {
+    "description": "Text for backup error in gallery backup settings and status."
+  },
+  "syncWillRetry": "Sync could not finish now. The app will try again.",
+  "@syncWillRetry": {
+    "description": "Text for sync will retry in gallery backup settings and status."
+  },
+  "itemWillRetry": "It will be tried again.",
+  "@itemWillRetry": {
+    "description": "Text for item will retry in gallery backup settings and status."
+  },
+  "selectMediaTypeFirst": "Enable photo or video backup first.",
+  "@selectMediaTypeFirst": {
+    "description": "Text for select media type first in gallery backup settings and status."
+  },
+  "galleryPermissionExplanation": "To enable automatic backup, Organessônium needs access to photos and videos from the albums you choose. The app will detect new media in the background and upload it to the Discord server you configured. Nothing is uploaded while backup is disabled.",
+  "@galleryPermissionExplanation": {
+    "description": "Text for gallery permission explanation in gallery backup settings and status."
+  },
+  "enableBackupAction": "Enable backup",
+  "@enableBackupAction": {
+    "description": "Text for enable backup action in gallery backup settings and status."
+  },
+  "continueLabel": "Continue",
+  "@continueLabel": {
+    "description": "Text for continue label in gallery backup settings and status."
+  },
+  "backupQueueCleared": "Failed items removed from the queue.",
+  "@backupQueueCleared": {
+    "description": "Text for backup queue cleared in gallery backup settings and status."
+  },
+  "noAlbums": "No albums found.",
+  "@noAlbums": {
+    "description": "Text for no albums in gallery backup settings and status."
+  },
+  "interruptedTransfers": "There are interrupted transfers",
+  "@interruptedTransfers": {
+    "description": "Text for interrupted transfers in gallery backup settings and status."
+  },
+  "clearCompletedTransfers": "Clear completed",
+  "@clearCompletedTransfers": {
+    "description": "Text for clear completed transfers in gallery backup settings and status."
+  },
+  "clearFailedTransfers": "Clear failed",
+  "@clearFailedTransfers": {
+    "description": "Text for clear failed transfers in gallery backup settings and status."
+  },
+  "clearTransferHistory": "Clear history",
+  "@clearTransferHistory": {
+    "description": "Text for clear transfer history in gallery backup settings and status."
+  },
+  "cancelAllTransfers": "Cancel all",
+  "@cancelAllTransfers": {
+    "description": "Text for cancel all transfers in gallery backup settings and status."
+  },
+  "autoResumeTransfers": "Resume transfers on startup",
+  "@autoResumeTransfers": {
+    "description": "Text for auto resume transfers in gallery backup settings and status."
+  },
+  "transferNotifications": "Persistent transfer notifications",
+  "@transferNotifications": {
+    "description": "Text for transfer notifications in gallery backup settings and status."
+  },
+  "transferNotificationsDescription": "Shows upload and download progress in Android notifications.",
+  "@transferNotificationsDescription": {
+    "description": "Text for transfer notifications description in gallery backup settings and status."
+  },
+  "keepTransferHistory": "Keep completed history",
+  "@keepTransferHistory": {
+    "description": "Text for keep transfer history in gallery backup settings and status."
+  },
+  "cleanTemporaryOnCancel": "Clean temporary files on cancel",
+  "@cleanTemporaryOnCancel": {
+    "description": "Text for clean temporary on cancel in gallery backup settings and status."
+  },
+  "maxParallelUploads": "Parallel uploads: {count}",
+  "@maxParallelUploads": {
+    "description": "Text for max parallel uploads in settings, transfer history and file previews.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "noTransfers": "No transfers",
+  "@noTransfers": {
+    "description": "Text for no transfers in settings, transfer history and file previews."
+  },
+  "noTransfersMessage": "Uploads, downloads and deletions appear here.",
+  "@noTransfersMessage": {
+    "description": "Text for no transfers message in settings, transfer history and file previews."
+  },
+  "noRecent": "No recent files",
+  "@noRecent": {
+    "description": "Text for no recent in settings, transfer history and file previews."
+  },
+  "noRecentMessage": "Recently uploaded files appear here.",
+  "@noRecentMessage": {
+    "description": "Text for no recent message in settings, transfer history and file previews."
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Text for retry in settings, transfer history and file previews."
+  },
+  "encryptedPreviewUnavailable": "This file could not be safely verified and decrypted.",
+  "@encryptedPreviewUnavailable": {
+    "description": "Text for encrypted preview unavailable in settings, transfer history and file previews."
+  },
+  "authenticatedContentSizeMismatch": "The content was authenticated, but its recovered size differs from the expected size.",
+  "@authenticatedContentSizeMismatch": {
+    "description": "Text for authenticated content size mismatch in settings, transfer history and file previews."
+  },
+  "openAnyway": "Open anyway",
+  "@openAnyway": {
+    "description": "Text for open anyway in settings, transfer history and file previews."
+  },
+  "loadingFileSize": "Loading file size...",
+  "@loadingFileSize": {
+    "description": "Text for loading file size in settings, transfer history and file previews."
+  },
+  "fileSizeUnavailable": "File size unavailable",
+  "@fileSizeUnavailable": {
+    "description": "Text for file size unavailable in settings, transfer history and file previews."
+  },
+  "zoomIn": "Zoom in",
+  "@zoomIn": {
+    "description": "Button to enlarge an image in the full-screen preview."
+  },
+  "zoomOut": "Zoom out",
+  "@zoomOut": {
+    "description": "Button to reduce an image in the full-screen preview."
+  },
+  "openWithOtherApp": "Open with another app",
+  "@openWithOtherApp": {
+    "description": "Text for open with other app in settings, transfer history and file previews."
+  },
+  "download": "Download",
+  "@download": {
+    "description": "Text for download in settings, transfer history and file previews."
+  },
+  "downloadAction": "Download",
+  "@downloadAction": {
+    "description": "Text for download action in settings, transfer history and file previews."
+  },
+  "information": "Information",
+  "@information": {
+    "description": "Text for information in settings, transfer history and file previews."
+  },
+  "makeCopy": "Make a copy",
+  "@makeCopy": {
+    "description": "Text for make copy in settings, transfer history and file previews."
+  },
+  "copyCreated": "Copy created.",
+  "@copyCreated": {
+    "description": "Text for copy created in settings, transfer history and file previews."
+  },
+  "uploadedAt": "Uploaded at",
+  "@uploadedAt": {
+    "description": "Text for uploaded at in settings, transfer history and file previews."
+  },
+  "path": "Location",
+  "@path": {
+    "description": "Text for path in settings, transfer history and file previews."
+  },
+  "thread": "Thread",
+  "@thread": {
+    "description": "Text for thread in settings, transfer history and file previews."
+  },
+  "chunks": "Chunks",
+  "@chunks": {
+    "description": "Text for chunks in settings, transfer history and file previews."
+  },
+  "cache": "Cache",
+  "@cache": {
+    "description": "Text for cache in settings, transfer history and file previews."
+  },
+  "rendered": "Rendered",
+  "@rendered": {
+    "description": "Text for rendered in settings, transfer history and file previews."
+  },
+  "markdown": "Markdown",
+  "@markdown": {
+    "description": "Text for markdown in settings, transfer history and file previews."
+  },
+  "readMore": "Read more",
+  "@readMore": {
+    "description": "Text for read more in settings, transfer history and file previews."
+  },
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Text for sign out in settings, transfer history and file previews."
+  },
+  "signOutClearDataMessage": "Clear the app’s local data, including settings, encryption keys, offline files and thumbnails? The app will close. You can set it up again the next time it opens.",
+  "@signOutClearDataMessage": {
+    "description": "Confirmation shown before the Android app resets its private data."
+  },
+  "signOutClearFailed": "Android couldn’t clear the app’s local data.",
+  "@signOutClearFailed": {
+    "description": "Error when Android declines the app data reset."
+  },
+  "signOutMessage": "Remove the saved token and return to the connection screen?",
+  "@signOutMessage": {
+    "description": "Text for sign out message in settings, transfer history and file previews."
+  },
+  "transferQueued": "Queued",
+  "@transferQueued": {
+    "description": "Text for transfer queued in the status and actions on a transfer card."
+  },
+  "transferPreparing": "Preparing",
+  "@transferPreparing": {
+    "description": "Text for transfer preparing in the status and actions on a transfer card."
+  },
+  "transferStarting": "Starting",
+  "@transferStarting": {
+    "description": "Text for transfer starting in the status and actions on a transfer card."
+  },
+  "transferCanceled": "Canceled",
+  "@transferCanceled": {
+    "description": "Text for transfer canceled in the status and actions on a transfer card."
+  },
+  "cancelTransferTitle": "Cancel transfer?",
+  "@cancelTransferTitle": {
+    "description": "Text for cancel transfer title in the status and actions on a transfer card."
+  },
+  "cancelTransferMessage": "The upload or download will stop and temporary files will be cleaned when possible.",
+  "@cancelTransferMessage": {
+    "description": "Text for cancel transfer message in the status and actions on a transfer card."
+  },
+  "keepTransfer": "Keep",
+  "@keepTransfer": {
+    "description": "Text for keep transfer in the status and actions on a transfer card."
+  },
+  "cancelAllTransfersTitle": "Cancel all transfers?",
+  "@cancelAllTransfersTitle": {
+    "description": "Text for cancel all transfers title in the status and actions on a transfer card."
+  },
+  "cancelAllTransfersMessage": "All active or queued uploads and downloads will be stopped.",
+  "@cancelAllTransfersMessage": {
+    "description": "Text for cancel all transfers message in the status and actions on a transfer card."
+  },
+  "transferDeleting": "Deleting",
+  "@transferDeleting": {
+    "description": "Text for transfer deleting in the status and actions on a transfer card."
+  },
+  "transferDeleted": "Item deleted",
+  "@transferDeleted": {
+    "description": "Text for transfer deleted in the status and actions on a transfer card."
+  },
+  "transferMoving": "Moving",
+  "@transferMoving": {
+    "description": "Text for transfer moving in the status and actions on a transfer card."
+  },
+  "transferMoved": "Item moved",
+  "transferRenaming": "Renaming",
+  "@transferRenaming": { "description": "Active rename status in Transfers." },
+  "transferRenamed": "Item renamed",
+  "@transferRenamed": { "description": "Completed rename status in Transfers." },
+  "transferTrashing": "Moving to Trash",
+  "@transferTrashing": { "description": "Active move-to-Trash status in Transfers." },
+  "transferTrashed": "Moved to Trash",
+  "@transferTrashed": { "description": "Completed move-to-Trash status in Transfers." },
+  "transferRestoring": "Restoring",
+  "@transferRestoring": { "description": "Active Trash restore status in Transfers." },
+  "transferRestored": "Item restored",
+  "@transferRestored": { "description": "Completed Trash restore status in Transfers." },
+  "entryChangeInProgress": "A change is already in progress for this item.",
+  "@entryChangeInProgress": { "description": "Error when a second action targets an item already being changed." },
+  "@transferMoved": {
+    "description": "Text for transfer moved in the status and actions on a transfer card."
+  },
+  "transferPart": "Part {value}",
+  "@transferPart": {
+    "description": "Text for transfer part in the status and actions on a transfer card.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "description": "Formatted part or progress position."
+      }
+    }
+  },
+  "transferDownloading": "Downloading {value}",
+  "@transferDownloading": {
+    "description": "Text for transfer downloading in the status and actions on a transfer card.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "description": "Formatted part or progress position."
+      }
+    }
+  },
+  "transferComplete": "{direction, select, upload{Upload complete} download{Download complete} delete{Item deleted} move{Item moved} other{Complete}}",
+  "@transferComplete": {
+    "description": "Text for transfer complete in the status and actions on a transfer card.",
+    "placeholders": {
+      "direction": {
+        "type": "String",
+        "description": "Stable transfer kind. Keep upload, download, delete and move unchanged."
+      }
+    }
+  },
+  "formatCount": "{count}",
+  "@formatCount": {
+    "description": "An integer with the grouping separators of this language.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message.",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "itemCount": "{count, plural, =0{{count} items} =1{{count} item} other{{count} items}}",
+  "@itemCount": {
+    "description": "Library or album count, including the singular form for one item.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message.",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "serverFilesFound": "Found {items, plural, =0{{items} items} =1{{items} item} other{{items} items}} on the server ({files, plural, =0{{files} files} =1{{files} file} other{{files} files}}).",
+  "@serverFilesFound": {
+    "description": "Reports the total entries found in the library and the subset that are files.",
+    "placeholders": {
+      "items": {
+        "type": "int",
+        "description": "Number of entries found on the server."
+      },
+      "files": {
+        "type": "int",
+        "description": "Number of files among the entries found on the server."
+      }
+    }
+  },
+  "libraryOverview": "Library",
+  "@libraryOverview": {
+    "description": "Text for library overview in the library summary and file counts."
+  },
+  "readingLocalSerials": "Reading local serials...",
+  "@readingLocalSerials": {
+    "description": "Text for reading local serials in the library summary and file counts."
+  },
+  "storageUsed": "Storage used",
+  "@storageUsed": {
+    "description": "Drawer caption before the total storage size."
+  },
+  "folders": "Folders",
+  "@folders": {
+    "description": "Text for folders in the library summary and file counts."
+  },
+  "images": "Images",
+  "@images": {
+    "description": "Text for images in the library summary and file counts."
+  },
+  "videos": "Videos",
+  "@videos": {
+    "description": "Text for videos in the library summary and file counts."
+  },
+  "fileTypes": "File types",
+  "@fileTypes": {
+    "description": "Text for file types in the library summary and file counts."
+  },
+  "message": "Message",
+  "@message": {
+    "description": "Text for message in the library summary and file counts."
+  },
+  "uploadBytesSent": "{sent} sent",
+  "@uploadBytesSent": {
+    "description": "Original file bytes sent during upload.",
+    "placeholders": {"sent": {"type": "String"}}
+  },
+  "downloadBytesOfTotal": "{received} of {total}",
+  "@downloadBytesOfTotal": {
+    "description": "Downloaded and total file sizes on the download card.",
+    "placeholders": {
+      "received": {"type": "String"},
+      "total": {"type": "String"}
+    }
+  },
+  "downloadBytesReceived": "{received} downloaded",
+  "@downloadBytesReceived": {
+    "description": "Downloaded size if the total for a legacy file is unavailable.",
+    "placeholders": {"received": {"type": "String"}}
+  },
+  "transferProgressWithSize": "{percent}% of {size}",
+  "@transferProgressWithSize": {
+    "description": "Progress label for a transfer with a known size.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "Whole-number percentage from 0 to 100."
+      },
+      "size": {
+        "type": "String",
+        "description": "Formatted file or cache size, including the unit."
+      }
+    }
+  },
+  "transferPercent": "{percent}%",
+  "@transferPercent": {
+    "description": "Progress label for a transfer without a known size.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "Whole-number percentage from 0 to 100."
+      }
+    }
+  },
+  "noFileExtension": "No extension",
+  "@noFileExtension": {
+    "description": "Library file-type bucket for files whose name has no extension."
+  },
+  "languageAutonym": "English",
+  "@languageAutonym": {
+    "description": "Name of this language in its own spelling, used in the language picker."
+  },
+  "encryptingPayloadPart": "{payload, select, part{Encrypting part} other{Encrypting 480p preview}} {position}/{total}",
+  "@encryptingPayloadPart": {
+    "description": "Text for encrypting payload part in Discord storage and transfer stages.",
+    "placeholders": {
+      "payload": {
+        "type": "String",
+        "description": "Internal payload kind. Leave the part selector unchanged."
+      },
+      "position": {
+        "type": "int",
+        "description": "One-based position of the current item."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "uploadingPayloadParts": "Uploading {count, plural, =0{parts} =1{part} other{parts}} {positions}/{total} to Discord",
+  "@uploadingPayloadParts": {
+    "description": "Text for uploading payload parts in Discord storage and transfer stages.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      },
+      "positions": {
+        "type": "String",
+        "description": "Part numbers or a part-number range in the outgoing batch."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "uploadingVideoPreviewParts": "Uploading 480p preview {positions}/{total} to Discord",
+  "@uploadingVideoPreviewParts": {
+    "description": "Text for uploading video preview parts in Discord storage and transfer stages.",
+    "placeholders": {
+      "positions": {
+        "type": "String",
+        "description": "Part numbers or a part-number range in the outgoing batch."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "preparingFile": "Preparing file",
+  "finalizingUpload": "Finalizing upload",
+  "@finalizingUpload": {"description":"Active upload status while confirming publication and saving the transfer."},
+  "finalizingDownload": "Finalizing download",
+  "@finalizingDownload": {"description":"Active download status while releasing references and saving the transfer."},
+  "@preparingFile": {
+    "description": "Text for preparing file in Discord storage and transfer stages."
+  },
+  "transferDone": "Done",
+  "@transferDone": {
+    "description": "Text for transfer done in Discord storage and transfer stages."
+  },
+  "generatingVideoPreview": "Generating 480p video preview",
+  "@generatingVideoPreview": {
+    "description": "Text for generating video preview in Discord storage and transfer stages."
+  },
+  "encryptingFile": "Encrypting file",
+  "@encryptingFile": {
+    "description": "Text for encrypting file in Discord storage and transfer stages."
+  },
+  "uploadingFile": "Uploading file",
+  "@uploadingFile": {
+    "description": "Text for uploading file in Discord storage and transfer stages."
+  },
+  "discordAllChannelIdsRequired": "Enter all four IDs: names channel, files forum, folders forum and serial channel.",
+  "@discordAllChannelIdsRequired": {
+    "description": "Text for discord all channel ids required in Discord storage and transfer stages."
+  },
+  "discordBotHasNoServer": "The bot is not in any server.",
+  "@discordBotHasNoServer": {
+    "description": "Text for discord bot has no server in Discord storage and transfer stages."
+  },
+  "discordDefaultChannelsAmbiguous": "I found names/files/folders/serial channels in more than one server. Enter the IDs manually to avoid configuring the wrong server.",
+  "@discordDefaultChannelsAmbiguous": {
+    "description": "Text for discord default channels ambiguous in Discord storage and transfer stages."
+  },
+  "discordDefaultChannelsMissing": "I could not find the names, files, folders and serial channels.",
+  "@discordDefaultChannelsMissing": {
+    "description": "Text for discord default channels missing in Discord storage and transfer stages."
+  },
+  "discordBotServersAmbiguous": "The bot is in more than one server. Enter the IDs manually or keep the bot in only one server before creating channels automatically.",
+  "@discordBotServersAmbiguous": {
+    "description": "Text for discord bot servers ambiguous in Discord storage and transfer stages."
+  },
+  "discordConfigurationIncomplete": "Fill in token, names channel, files forum, folders forum and serial channel.",
+  "@discordConfigurationIncomplete": {
+    "description": "Text for discord configuration incomplete in Discord storage and transfer stages."
+  },
+  "discordAllChannelNamesRequired": "Enter all four names: names channel, files forum, folders forum and serial channel.",
+  "@discordAllChannelNamesRequired": {
+    "description": "Text for discord all channel names required in Discord storage and transfer stages."
+  },
+  "discordNamedChannelsAmbiguous": "I found channels with these names in more than one server. Enter the IDs to avoid configuring the wrong server.",
+  "@discordNamedChannelsAmbiguous": {
+    "description": "Text for discord named channels ambiguous in Discord storage and transfer stages."
+  },
+  "discordNamedChannelsMissing": "I could not find all four channels with these names in the same bot server.",
+  "@discordNamedChannelsMissing": {
+    "description": "Text for discord named channels missing in Discord storage and transfer stages."
+  },
+  "discordConfigurationRequired": "Fill in the token, names channel, files forum, folders forum and serial channel.",
+  "@discordConfigurationRequired": {
+    "description": "Text for discord configuration required in Discord storage and transfer stages."
+  },
+  "discordDuplicateFolderIndex": "The names channel contains more than one legacy folder index manifest.",
+  "@discordDuplicateFolderIndex": {
+    "description": "Text for discord duplicate folder index in Discord storage and transfer stages."
+  },
+  "discordFolderIndexMissing": "The names channel does not contain folder index mappings.",
+  "@discordFolderIndexMissing": {
+    "description": "Text for discord folder index missing in Discord storage and transfer stages."
+  },
+  "discordFolderIndexRootMissing": "The index is missing the required root folder.",
+  "@discordFolderIndexRootMissing": {
+    "description": "Text for discord folder index root missing in Discord storage and transfer stages."
+  },
+  "discordFolderThreadMissing": "Folder {folderId} does not have a metadata thread in the index.",
+  "@discordFolderThreadMissing": {
+    "description": "Text for discord folder thread missing in Discord storage and transfer stages.",
+    "placeholders": {
+      "folderId": {
+        "type": "String",
+        "description": "Stable identifier of the folder associated with this failure."
+      }
+    }
+  },
+  "discordMetadataMessageIdMissing": "The serial does not contain the metadata message ID.",
+  "@discordMetadataMessageIdMissing": {
+    "description": "Text for discord metadata message id missing in Discord storage and transfer stages."
+  },
+  "discordMetadataAuthorMismatch": "The metadata message does not belong to the bot.",
+  "@discordMetadataAuthorMismatch": {
+    "description": "Text for discord metadata author mismatch in Discord storage and transfer stages."
+  },
+  "discordMetadataInvalid": "The message does not contain valid metadata.",
+  "@discordMetadataInvalid": {
+    "description": "Text for discord metadata invalid in Discord storage and transfer stages."
+  },
+  "discordFolderSerialMissing": "The serial for folder {folderId} no longer exists on Discord.",
+  "@discordFolderSerialMissing": {
+    "description": "Text for discord folder serial missing in Discord storage and transfer stages.",
+    "placeholders": {
+      "folderId": {
+        "type": "String",
+        "description": "Stable identifier of the folder associated with this failure."
+      }
+    }
+  },
+  "discordIndexSerialMessageInvalid": "The index points to an invalid serial message.",
+  "@discordIndexSerialMessageInvalid": {
+    "description": "Text for discord index serial message invalid in Discord storage and transfer stages."
+  },
+  "discordSerialChecksumMismatch": "The index checksum does not match the remote serial.",
+  "@discordSerialChecksumMismatch": {
+    "description": "Text for discord serial checksum mismatch in Discord storage and transfer stages."
+  },
+  "discordSerialBinaryMissing": "The folder serial does not contain a binary file.",
+  "@discordSerialBinaryMissing": {
+    "description": "Text for discord serial binary missing in Discord storage and transfer stages."
+  },
+  "discordSerialCorrupt": "The folder serial is corrupted.",
+  "@discordSerialCorrupt": {
+    "description": "Text for discord serial corrupt in Discord storage and transfer stages."
+  },
+  "discordSerialChannelMissing": "The serial channel is not configured.",
+  "@discordSerialChannelMissing": {
+    "description": "Text for discord serial channel missing in Discord storage and transfer stages."
+  },
+  "discordSerialIdMismatch": "The serial ID does not match its binary content.",
+  "@discordSerialIdMismatch": {
+    "description": "Text for discord serial id mismatch in Discord storage and transfer stages."
+  },
+  "discordSerialMappingMissing": "There is no index entry for serial {serialId}.",
+  "@discordSerialMappingMissing": {
+    "description": "Text for discord serial mapping missing in Discord storage and transfer stages.",
+    "placeholders": {
+      "serialId": {
+        "type": "String",
+        "description": "Stable identifier of the binary index associated with this failure."
+      }
+    }
+  },
+  "discordSerialMappingRemoved": "The index entry was removed while its serial was updating.",
+  "@discordSerialMappingRemoved": {
+    "description": "Text for discord serial mapping removed in Discord storage and transfer stages."
+  },
+  "uploadSourceNotFound": "File not found.",
+  "@uploadSourceNotFound": {
+    "description": "Text for upload source not found in Discord storage and transfer stages."
+  },
+  "encryptingThumbnail": "Encrypting thumbnail",
+  "@encryptingThumbnail": {
+    "description": "Text for encrypting thumbnail in Discord storage and transfer stages."
+  },
+  "uploadingThumbnail": "Uploading thumbnail to Discord",
+  "@uploadingThumbnail": {
+    "description": "Text for uploading thumbnail in Discord storage and transfer stages."
+  },
+  "preparingVideoPreview": "Preparing 480p preview",
+  "@preparingVideoPreview": {
+    "description": "Text for preparing video preview in Discord storage and transfer stages."
+  },
+  "uploadingMetadata": "Uploading metadata",
+  "@uploadingMetadata": {
+    "description": "Text for uploading metadata in Discord storage and transfer stages."
+  },
+  "discordFileThreadMissing": "This item does not have a file thread.",
+  "@discordFileThreadMissing": {
+    "description": "Text for discord file thread missing in Discord storage and transfer stages."
+  },
+  "readingAttachments": "Reading attachments",
+  "@readingAttachments": {
+    "description": "Text for reading attachments in Discord storage and transfer stages."
+  },
+  "discordAttachmentEmpty": "Failed to download part {position}/{total}: empty attachment.",
+  "@discordAttachmentEmpty": {
+    "description": "Text for discord attachment empty in Discord storage and transfer stages.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "One-based position of the current item."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "discordAttachmentLengthMismatch": "Failed to download part {position}/{total}: received {received} of {expected} bytes.",
+  "@discordAttachmentLengthMismatch": {
+    "description": "Text for discord attachment length mismatch in Discord storage and transfer stages.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "One-based position of the current item."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      },
+      "received": {
+        "type": "int",
+        "description": "Received attachment length in bytes."
+      },
+      "expected": {
+        "type": "int",
+        "description": "Expected attachment length in bytes."
+      }
+    }
+  },
+  "rebuildingFile": "Rebuilding file",
+  "@rebuildingFile": {
+    "description": "Text for rebuilding file in Discord storage and transfer stages."
+  },
+  "discordRebuiltFileEmpty": "The rebuilt file is empty.",
+  "@discordRebuiltFileEmpty": {
+    "description": "Text for discord rebuilt file empty in Discord storage and transfer stages."
+  },
+  "verifyingIntegrity": "Verifying integrity",
+  "@verifyingIntegrity": {
+    "description": "Text for verifying integrity in Discord storage and transfer stages."
+  },
+  "decryptingPart": "Decrypting part {position}/{total}",
+  "@decryptingPart": {
+    "description": "Text for decrypting part in Discord storage and transfer stages.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "One-based position of the current item."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "discordItemReplacedBeforeDeletion": "The item was replaced. Refresh the list before deleting it.",
+  "discordRegistryRevisionConflict": "The item changed on the server or the edit could not be confirmed. Refresh the folder and try again.",
+  "discordFolderRouteMismatch": "The write was blocked because the Discord thread does not match the expected folder.",
+  "@discordFolderRouteMismatch": {"description": "Error when a metadata write fails the destination identity check."},
+  "@discordRegistryRevisionConflict": {"description": "Recoverable conflict when a file or folder metadata edit cannot be verified against the current Discord message."},
+  "discordFolderIndexRevisionConflict": "The folder index changed during synchronization. Refresh and try again.",
+  "@discordFolderIndexRevisionConflict": {"description": "Recoverable conflict when old and current folder index documents disagree."},
+  "@discordItemReplacedBeforeDeletion": {
+    "description": "Text for discord item replaced before deletion in Discord storage and transfer stages."
+  },
+  "downloadingPreview": "Downloading preview",
+  "@downloadingPreview": {
+    "description": "Text for downloading preview in Discord storage and transfer stages."
+  },
+  "downloadingVideo480p": "Downloading 480p video",
+  "@downloadingVideo480p": {
+    "description": "Text for downloading video480p in Discord storage and transfer stages."
+  },
+  "decryptingPreview": "Decrypting preview",
+  "@decryptingPreview": {
+    "description": "Text for decrypting preview in Discord storage and transfer stages."
+  },
+  "discordNamesChannelType": "The names channel must be a text channel.",
+  "@discordNamesChannelType": {
+    "description": "Text for discord names channel type in Discord storage and transfer stages."
+  },
+  "discordFilesChannelType": "The files channel must be a Discord forum.",
+  "@discordFilesChannelType": {
+    "description": "Text for discord files channel type in Discord storage and transfer stages."
+  },
+  "discordFoldersChannelType": "The folders channel must be a Discord forum.",
+  "@discordFoldersChannelType": {
+    "description": "Text for discord folders channel type in Discord storage and transfer stages."
+  },
+  "discordSerialChannelType": "The serial channel must be a text channel.",
+  "@discordSerialChannelType": {
+    "description": "Text for discord serial channel type in Discord storage and transfer stages."
+  },
+  "discordChannelsDifferentServers": "The names, files, folders and serial channels belong to different servers.",
+  "@discordChannelsDifferentServers": {
+    "description": "Text for discord channels different servers in Discord storage and transfer stages."
+  },
+  "discordVirtualFolderDeletion": "This virtual folder cannot be deleted.",
+  "@discordVirtualFolderDeletion": {
+    "description": "Text for discord virtual folder deletion in Discord storage and transfer stages."
+  },
+  "discordFolderNotEmpty": "The folder still contains items. Delete its children before the folder.",
+  "discordFolderDeletionUnverified": "The folder could not be verified. Refresh Trash and try again.",
+  "@discordFolderDeletionUnverified": {"description": "Shown when permanent folder deletion cannot verify the complete folder history."},
+  "discordFolderCreationPending": "Folder creation is awaiting confirmation. Refresh the folder when the connection returns.",
+  "@discordFolderCreationPending": {"description": "Shown when folder creation is saved locally and awaiting verification on the server."},
+  "discordFolderCreationConflict": "The folder or its destination changed on the server. Refresh the folder and review the existing entries.",
+  "@discordFolderCreationConflict": {"description": "Shown when folder creation finds server data that differs from the recorded request."},
+  "trashRelocationPending": "The move is awaiting confirmation. Retry when the connection returns.",
+  "@trashRelocationPending": {"description": "Shown when a move to or from Trash requires verification of a previous server write."},
+  "trashRelocationConflict": "The item changed on the server. Review both folders before retrying.",
+  "trashRestoreParentFirst": "Restore the folder containing this item first.",
+  "@trashRestoreParentFirst": {
+    "description": "Ask the user to restore the trashed parent before restoring a nested item."
+  },
+  "trashRestoreInformationMissing": "The original location of this item could not be determined.",
+  "@trashRestoreInformationMissing": {
+    "description": "Show when the item's original restore destination is unavailable."
+  },
+  "trashDestinationNameConflict": "A folder with this name already exists at the destination. Rename one before restoring.",
+  "@trashDestinationNameConflict": {
+    "description": "Explain how to resolve a folder name collision before restoring."
+  },
+  "trashFolderCycle": "The folder structure is inconsistent. Refresh the library and try again.",
+  "@trashFolderCycle": {
+    "description": "Report invalid folder ancestry in the Trash."
+  },
+  "trashDestinationUnavailable": "The destination folder could not be verified. Refresh the library and try again.",
+  "@trashDestinationUnavailable": {
+    "description": "Report that the restore destination could not be verified."
+  },
+  "trashSourceUnavailable": "The source folder could not be verified. Refresh the library and try again.",
+  "@trashSourceUnavailable": {
+    "description": "Report that the source folder could not be verified."
+  },
+  "trashChildUnavailable": "A subfolder could not be verified. Open the folder, refresh it, and try again.",
+  "@trashChildUnavailable": {
+    "description": "Report that a child folder could not be verified."
+  },
+  "@trashRelocationConflict": {"description": "Shown when Trash recovery detects conflicting metadata and preserves both references."},
+  "@discordFolderNotEmpty": {
+    "description": "Text for discord folder not empty in Discord storage and transfer stages."
+  },
+  "discordAttachmentUrlMissing": "The Discord attachment did not include a download URL.",
+  "@discordAttachmentUrlMissing": {
+    "description": "Text for discord attachment url missing in Discord storage and transfer stages."
+  },
+  "resumingDiscordUpload": "Resuming upload to Discord",
+  "@resumingDiscordUpload": {
+    "description": "Text for resuming discord upload in Discord storage and transfer stages."
+  },
+  "discordRateLimitRetry": "Discord rate limit.\nRetrying in {seconds}s",
+  "@discordRateLimitRetry": {
+    "description": "Text for discord rate limit retry in Discord storage and transfer stages.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining duration in whole seconds."
+      }
+    }
+  },
+  "discordTimeoutRetry": "Discord timeout.\nRetrying in {seconds}s",
+  "@discordTimeoutRetry": {
+    "description": "Text for discord timeout retry in Discord storage and transfer stages.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining duration in whole seconds."
+      }
+    }
+  },
+  "discordUnavailableRetry": "Discord unavailable.\nRetrying in {seconds}s",
+  "@discordUnavailableRetry": {
+    "description": "Text for discord unavailable retry in Discord storage and transfer stages.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining duration in whole seconds."
+      }
+    }
+  },
+  "downloadCustomKeyAuthenticationFailed": "Authentication failed. Verify that the correct custom key was imported.",
+  "@downloadCustomKeyAuthenticationFailed": {
+    "description": "Text for download custom key authentication failed in Discord storage and transfer stages."
+  },
+  "downloadAuthenticationFailed": "Authentication failed. The encrypted content is corrupted or was tampered with.",
+  "@downloadAuthenticationFailed": {
+    "description": "Text for download authentication failed in Discord storage and transfer stages."
+  },
+  "downloadEncryptedValidationFailed": "The encrypted content could not be downloaded and validated after 3 complete attempts.",
+  "@downloadEncryptedValidationFailed": {
+    "description": "Text for download encrypted validation failed in Discord storage and transfer stages."
+  },
+  "downloadCustomKeyRequired": "The custom key required by this file is unavailable. Import the correct recovery file.",
+  "@downloadCustomKeyRequired": {
+    "description": "Text for download custom key required in Discord storage and transfer stages."
+  },
+  "trashUnavailableOffline": "Trash is not available offline.",
+  "@trashUnavailableOffline": {
+    "description": "Text for trash unavailable offline in app operations and transfer feedback."
+  },
+  "currentFolderIdUnresolved": "Could not resolve the current folder ID.",
+  "@currentFolderIdUnresolved": {
+    "description": "Text for current folder id unresolved in app operations and transfer feedback."
+  },
+  "updatingFolderItems": "Updating {count, plural, =0{{count} items} =1{{count} item} other{{count} items}} in the folder...",
+  "@updatingFolderItems": {
+    "description": "Text for updating folder items in app operations and transfer feedback.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "folderIndexLoadFailed": "The folder index could not be loaded.",
+  "@folderIndexLoadFailed": {
+    "description": "Text for folder index load failed in app operations and transfer feedback."
+  },
+  "folderSerialMissing": "The folder serial was not found.",
+  "@folderSerialMissing": {
+    "description": "Text for folder serial missing in app operations and transfer feedback."
+  },
+  "loadedMetadataMismatch": "The loaded metadata does not match the serial entry.",
+  "@loadedMetadataMismatch": {
+    "description": "Text for loaded metadata mismatch in app operations and transfer feedback."
+  },
+  "localDataLoadFailed": "Could not load local data: {details}",
+  "@localDataLoadFailed": {
+    "description": "Text for local data load failed in app operations and transfer feedback.",
+    "placeholders": {
+      "details": {
+        "type": "String",
+        "description": "Message explaining why the operation failed."
+      }
+    }
+  },
+  "updatingLibraryMetadata": "Updating library metadata...",
+  "@updatingLibraryMetadata": {
+    "description": "Text for updating library metadata in app operations and transfer feedback."
+  },
+  "galleryAccessDenied": "Gallery access permission was denied.",
+  "@galleryAccessDenied": {
+    "description": "Text for gallery access denied in app operations and transfer feedback."
+  },
+  "botTokenRequired": "Enter the bot token.",
+  "@botTokenRequired": {
+    "description": "Text for bot token required in app operations and transfer feedback."
+  },
+  "checkingIndexSerials": "Checking index serials...",
+  "readingServerFiles": "Reading files from the server...",
+  "@readingServerFiles": { "description": "Library drawer status while reading the server's folder indexes." },
+  "@checkingIndexSerials": {
+    "description": "Text for checking index serials in app operations and transfer feedback."
+  },
+  "indexUpdatedIn": "Index updated in {seconds} s.",
+  "@indexUpdatedIn": {
+    "description": "Text for index updated in in app operations and transfer feedback.",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "description": "Elapsed seconds formatted to one decimal place."
+      }
+    }
+  },
+  "replacementFileChanged": "The file changed during upload. Reopen the folder before replacing it.",
+  "@replacementFileChanged": {
+    "description": "Text for replacement file changed in app operations and transfer feedback."
+  },
+  "versionFileChanged": "The file changed. Reopen its version history.",
+  "@versionFileChanged": {
+    "description": "Text for version file changed in app operations and transfer feedback."
+  },
+  "versionUnavailable": "This version is no longer available.",
+  "@versionUnavailable": {
+    "description": "Text for version unavailable in app operations and transfer feedback."
+  },
+  "selectedFilesReadFailed": "The selected files could not be read: {details}",
+  "@selectedFilesReadFailed": {
+    "description": "Text for selected files read failed in app operations and transfer feedback.",
+    "placeholders": {
+      "details": {
+        "type": "String",
+        "description": "Message explaining why the operation failed."
+      }
+    }
+  },
+  "noFilesPrepared": "No file could be prepared: {details}",
+  "@noFilesPrepared": {
+    "description": "Text for no files prepared in app operations and transfer feedback.",
+    "placeholders": {
+      "details": {
+        "type": "String",
+        "description": "Message explaining why the operation failed."
+      }
+    }
+  },
+  "uploadComplete": "Upload complete",
+  "@uploadComplete": {
+    "description": "Text for upload complete in app operations and transfer feedback."
+  },
+  "uploadPartialFailure": "{completed} of {total, plural, =0{{total} files} =1{{total} file} other{{total} files}} uploaded. {failed} failed: {details}",
+  "@uploadPartialFailure": {
+    "description": "Text for upload partial failure in app operations and transfer feedback.",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "description": "Count of files whose transfer completed."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      },
+      "failed": {
+        "type": "int",
+        "description": "Count of files whose transfer failed."
+      },
+      "details": {
+        "type": "String",
+        "description": "Message explaining why the operation failed."
+      }
+    }
+  },
+  "selectedFileMissing": "Selected file not found.",
+  "uploadReselectSource": "The upload stopped before this file was ready. Select it again to upload.",
+  "@uploadReselectSource": {
+    "description": "Tell the user to select the file again after upload was interrupted before staging."
+  },
+  "@selectedFileMissing": {
+    "description": "Text for selected file missing in app operations and transfer feedback."
+  },
+  "selectedFileEmpty": "The selected file is empty.",
+  "@selectedFileEmpty": {
+    "description": "Text for selected file empty in app operations and transfer feedback."
+  },
+  "markdownFallbackFileName": "file.md",
+  "@markdownFallbackFileName": {
+    "description": "Text for markdown fallback file name in app operations and transfer feedback."
+  },
+  "transferCannotResume": "This transfer cannot be resumed.",
+  "@transferCannotResume": {
+    "description": "Text for transfer cannot resume in app operations and transfer feedback."
+  },
+  "folderCopyUnavailable": "Folders cannot be copied from this screen.",
+  "@folderCopyUnavailable": {
+    "description": "Text for folder copy unavailable in app operations and transfer feedback."
+  },
+  "copySourceMissing": "Source file not found.",
+  "@copySourceMissing": {
+    "description": "Text for copy source missing in app operations and transfer feedback."
+  },
+  "preparingCopy": "Preparing copy",
+  "@preparingCopy": {
+    "description": "Text for preparing copy in app operations and transfer feedback."
+  },
+  "copyCreatedStage": "Copy created",
+  "@copyCreatedStage": {
+    "description": "Text for copy created stage in app operations and transfer feedback."
+  },
+  "folderHasNoDownloads": "The selected folder does not contain files to download.",
+  "@folderHasNoDownloads": {
+    "description": "Text for folder has no downloads in app operations and transfer feedback."
+  },
+  "startingDownload": "Starting download",
+  "@startingDownload": {
+    "description": "Text for starting download in app operations and transfer feedback."
+  },
+  "savingToDownloads": "Saving to Downloads",
+  "@savingToDownloads": {
+    "description": "Text for saving to downloads in app operations and transfer feedback."
+  },
+  "downloadComplete": "Download complete",
+  "@downloadComplete": {
+    "description": "Text for download complete in app operations and transfer feedback."
+  },
+  "downloadPartialFailure": "{completed} of {total, plural, =0{{total} files} =1{{total} file} other{{total} files}} downloaded. {failed} failed: {details}",
+  "@downloadPartialFailure": {
+    "description": "Text for download partial failure in app operations and transfer feedback.",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "description": "Count of files whose transfer completed."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      },
+      "failed": {
+        "type": "int",
+        "description": "Count of files whose transfer failed."
+      },
+      "details": {
+        "type": "String",
+        "description": "Message explaining why the operation failed."
+      }
+    }
+  },
+  "folderContentsLoadFailed": "Could not load the contents of folder {folderName}.",
+  "@folderContentsLoadFailed": {
+    "description": "Text for folder contents load failed in app operations and transfer feedback.",
+    "placeholders": {
+      "folderName": {
+        "type": "String",
+        "description": "Name of the folder as supplied by the user."
+      }
+    }
+  },
+  "folderPreviewUnavailable": "Folders do not have a direct preview.",
+  "@folderPreviewUnavailable": {
+    "description": "Text for folder preview unavailable in app operations and transfer feedback."
+  },
+  "finishingDownload": "Finishing download",
+  "@finishingDownload": {
+    "description": "Text for finishing download in app operations and transfer feedback."
+  },
+  "previewItemUnavailable": "This item is still demo-only or metadata-only.",
+  "@previewItemUnavailable": {
+    "description": "Text for preview item unavailable in app operations and transfer feedback."
+  },
+  "downloadingVideoPreview480p": "Downloading 480p preview",
+  "@downloadingVideoPreview480p": {
+    "description": "Text for downloading video preview480p in app operations and transfer feedback."
+  },
+  "rawPreviewUnavailable": "This RAW file has no readable embedded JPEG preview.",
+  "textPreviewNeedsDownload": "Download this file to read the full text.",
+  "@textPreviewNeedsDownload": {
+    "description": "Text preview error when the remote file exceeds the preview download budget."
+  },
+  "textPreviewTruncated": "Showing the beginning of the file.",
+  "@textPreviewTruncated": {
+    "description": "Shown above a text preview when only the first part of the local file is displayed."
+  },
+  "@rawPreviewUnavailable": {
+    "description": "Text for raw preview unavailable in app operations and transfer feedback."
+  },
+  "internalPreviewUnavailable": "This file type does not have an internal preview.",
+  "@internalPreviewUnavailable": {
+    "description": "Text for internal preview unavailable in app operations and transfer feedback."
+  },
+  "downloadNoFile": "No file was downloaded.",
+  "@downloadNoFile": {
+    "description": "Text for download no file in app operations and transfer feedback."
+  },
+  "useRestoreFromTrash": "Use Restore to remove items from trash.",
+  "@useRestoreFromTrash": {
+    "description": "Text for use restore from trash in app operations and transfer feedback."
+  },
+  "cannotMoveFolderIntoItself": "A folder cannot be moved into itself.",
+  "@cannotMoveFolderIntoItself": {
+    "description": "Text for cannot move folder into itself in app operations and transfer feedback."
+  },
+  "trashRequiresConnection": "Trash requires a configured connection.",
+  "@trashRequiresConnection": {
+    "description": "Text for trash requires connection in app operations and transfer feedback."
+  },
+  "deletingInBackground": "Deleting in background",
+  "@deletingInBackground": {
+    "description": "Text for deleting in background in app operations and transfer feedback."
+  },
+  "resumingDeletion": "Resuming deletion",
+  "@resumingDeletion": {
+    "description": "Text for resuming deletion in app operations and transfer feedback."
+  },
+  "waitingDeletionRetry": "Waiting for the next attempt",
+  "@waitingDeletionRetry": {
+    "description": "Text for waiting deletion retry in app operations and transfer feedback."
+  },
+  "trashRemovalCleanupPending": "Removed from trash; data cleanup pending",
+  "@trashRemovalCleanupPending": {
+    "description": "Text for trash removal cleanup pending in app operations and transfer feedback."
+  },
+  "itemsDeleted": "{count, plural, =0{{count} items deleted} =1{{count} item deleted} other{{count} items deleted}}",
+  "@itemsDeleted": {
+    "description": "Text for items deleted in app operations and transfer feedback.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "transferCanceledByUser": "Canceled by user",
+  "@transferCanceledByUser": {
+    "description": "Text for transfer canceled by user in app operations and transfer feedback."
+  },
+  "transferTimeLimit": "Android stopped the background service at its time limit. The transfer was preserved for recovery.",
+  "@transferTimeLimit": {
+    "description": "Text for transfer time limit in app operations and transfer feedback."
+  },
+  "uploadStartedNotice": "Upload started. Follow its progress in Transfers.",
+  "@uploadStartedNotice": {
+    "description": "Text for upload started notice in app operations and transfer feedback."
+  },
+  "downloadStartedNotice": "Download started. Follow its progress in Transfers.",
+  "@downloadStartedNotice": {
+    "description": "Text for download started notice in app operations and transfer feedback."
+  },
+  "deletionStartedNotice": "Deletion started. Follow its progress in Transfers.",
+  "@deletionStartedNotice": {
+    "description": "Text for deletion started notice in app operations and transfer feedback."
+  },
+  "discordConnectionRequired": "Configure the Discord token and IDs before syncing.",
+  "@discordConnectionRequired": {
+    "description": "Text for discord connection required in app operations and transfer feedback."
+  },
+  "transferNotificationInProgress": "Transfer in progress",
+  "@transferNotificationInProgress": {
+    "description": "Text for transfer notification in progress in app operations and transfer feedback."
+  },
+  "discordUploadRequiresConfiguration": "Configure Discord before uploading files.",
+  "@discordUploadRequiresConfiguration": {
+    "description": "Text for discord upload requires configuration in app operations and transfer feedback."
+  },
+  "metadataKeyUnavailable": "Metadata key unavailable. Import the recovery key in Settings.",
+  "@metadataKeyUnavailable": {
+    "description": "Text for metadata key unavailable in app operations and transfer feedback."
+  },
+  "metadataKeyMismatch": "The metadata key does not match this server. Import the recovery file exported on the other device in Settings.",
+  "@metadataKeyMismatch": {
+    "description": "Text for metadata key mismatch in app operations and transfer feedback."
+  },
+  "metadataAuthenticationFailed": "Metadata authentication failed. Data was not modified.",
+  "@metadataAuthenticationFailed": {
+    "description": "Text for metadata authentication failed in app operations and transfer feedback."
+  },
+  "metadataReadFailed": "Unable to read metadata: {code}.",
+  "@metadataReadFailed": {
+    "description": "Text for metadata read failed in app operations and transfer feedback.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "description": "Diagnostic error identifier. Leave the identifier unchanged."
+      }
+    }
+  },
+  "diagnosticOpenFailed": "Could not open the diagnostic report.",
+  "@diagnosticOpenFailed": {
+    "description": "Text for diagnostic open failed in the bug report interface."
+  },
+  "diagnosticReview": "Review diagnostics",
+  "@diagnosticReview": {
+    "description": "Text for diagnostic review in the bug report interface."
+  },
+  "diagnosticShareTitle": "Diagnostic report",
+  "@diagnosticShareTitle": {
+    "description": "Text for diagnostic share title in the bug report interface."
+  },
+  "diagnosticShareConsent": "I agree to share this report.",
+  "@diagnosticShareConsent": {
+    "description": "Text for diagnostic share consent in the bug report interface."
+  },
+  "fileVersions": "Versions",
+  "@fileVersions": {
+    "description": "Text for file versions in the file versions interface."
+  },
+  "previousVersions": "Previous versions",
+  "@previousVersions": {
+    "description": "Text for previous versions in the file versions interface."
+  },
+  "noPreviousVersions": "This file has no previous versions yet.",
+  "@noPreviousVersions": {
+    "description": "Text for no previous versions in the file versions interface."
+  },
+  "currentVersion": "Current version",
+  "@currentVersion": {
+    "description": "Text for current version in the file versions interface."
+  },
+  "restoreVersionTitle": "Restore this version?",
+  "@restoreVersionTitle": {
+    "description": "Text for restore version title in the file versions interface."
+  },
+  "restoreVersionBody": "This version will become current. The current version will remain in the history.",
+  "@restoreVersionBody": {
+    "description": "Text for restore version body in the file versions interface."
+  },
+  "versionRestored": "Version restored.",
+  "@versionRestored": {
+    "description": "Text for version restored in the file versions interface."
+  },
+  "selectDestination": "Select destination",
+  "@selectDestination": {
+    "description": "Text for select destination in the folder destination interface."
+  },
+  "recoveryKeyExported": "Recovery key exported to Downloads.",
+  "@recoveryKeyExported": {
+    "description": "Text for recovery key exported in the settings interface."
+  },
+  "applyToRemainingDuplicates": "Apply to remaining duplicates",
+  "@applyToRemainingDuplicates": {
+    "description": "Text for apply to remaining duplicates in the organessonium shell interface."
+  },
+  "metadataUnavailableTitle": "Metadata unavailable",
+  "@metadataUnavailableTitle": {
+    "description": "Title for the file list when metadata cannot be read."
+  },
+  "uploadInfoLabel": "Upload",
+  "@uploadInfoLabel": {
+    "description": "Label for the upload details in the file information screen."
+  },
+  "videoPrefetchSetting": "Video chunks to prefetch: {count}",
+  "@videoPrefetchSetting": {
+    "description": "Label for the slider that controls how many future video chunks can be loaded.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "labelWithCount": "{label} {count}",
+  "@labelWithCount": {
+    "description": "A library metric label followed by its formatted integer.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "description": "The label for this operation."
+      },
+      "count": {
+        "type": "String",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "reportEmailSubject": "{appName} | {action}",
+  "@reportEmailSubject": {
+    "description": "Subject for the draft support email.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "description": "The appName for this operation."
+      },
+      "action": {
+        "type": "String",
+        "description": "The action for this operation."
+      }
+    }
+  },
+  "downloadFilePart": "Downloading {position}/{total}",
+  "@downloadFilePart": {
+    "description": "Stage displayed while downloading one part of a file.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "One-based position of the current item."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "backupSendingPosition": "Sending {position} of {total}",
+  "@backupSendingPosition": {
+    "description": "Gallery backup status while sending an item.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "description": "One-based position of the current item."
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of items."
+      }
+    }
+  },
+  "backupAlreadyOnServer": "Already on the server - {fileName}",
+  "@backupAlreadyOnServer": {
+    "description": "Gallery status for a file skipped because the backup already exists.",
+    "placeholders": {
+      "fileName": {
+        "type": "String",
+        "description": "The fileName for this operation."
+      }
+    }
+  },
+  "backupCompleteNotification": "Gallery backup complete",
+  "@backupCompleteNotification": {
+    "description": "Android notification title when gallery backup completes successfully."
+  },
+  "backupNotificationTitle": "Gallery backup",
+  "@backupNotificationTitle": {
+    "description": "Android notification title for the gallery backup."
+  },
+  "backupUploadedCount": "{count, plural, =0{{count} items uploaded} =1{{count} item uploaded} other{{count} items uploaded}}",
+  "@backupUploadedCount": {
+    "description": "Completion notification body for the number of uploaded gallery items.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of items for this message."
+      }
+    }
+  },
+  "backupUploadFailures": "{completed} uploaded, {failed} failed",
+  "@backupUploadFailures": {
+    "description": "Completion notification body when some gallery items failed.",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "description": "Count of files whose transfer completed."
+      },
+      "failed": {
+        "type": "int",
+        "description": "Count of files whose transfer failed."
+      }
+    }
+  },
+  "backupPausedStage": "Backup paused",
+  "@backupPausedStage": {
+    "description": "Status for a gallery backup paused by the user."
+  },
+  "backupScanStage": "Checking new media",
+  "@backupScanStage": {
+    "description": "Gallery status shown when a scan starts."
+  },
+  "backupScanCount": "Checking media: {scanned} ({found} new)",
+  "@backupScanCount": {
+    "description": "Gallery status with the number of files scanned and the number newly found.",
+    "placeholders": {
+      "scanned": {
+        "type": "int",
+        "description": "The scanned for this operation."
+      },
+      "found": {
+        "type": "int",
+        "description": "The found for this operation."
+      }
+    }
+  },
+  "galleryItemUnavailable": "The gallery item is no longer available.",
+  "@galleryItemUnavailable": {
+    "description": "Error when a selected gallery file has been removed before its upload."
+  },
+  "generatingThumbnail": "Generating thumbnail",
+  "@generatingThumbnail": {
+    "description": "Upload stage while a thumbnail is generated."
+  },
+  "duplicateFileName": "{base} - copy{extension}",
+  "@duplicateFileName": {
+    "description": "Name for a new copy of a file. Preserve the original extension.",
+    "placeholders": {
+      "base": {
+        "type": "String",
+        "description": "The base for this operation."
+      },
+      "extension": {
+        "type": "String",
+        "description": "The extension for this operation."
+      }
+    }
+  },
+  "discordInvalidToken": "Invalid or expired token.",
+  "@discordInvalidToken": {
+    "description": "Error returned by Discord when the bot token cannot be authenticated."
+  },
+  "discordTemporarilyRateLimited": "Discord temporarily rate-limited the bot. The operation will resume after the requested delay.",
+  "@discordTemporarilyRateLimited": {
+    "description": "Explanation of a temporary Discord limit that automatically retries."
+  },
+  "discordNetworkFailure": "Network failure: {details}",
+  "@discordNetworkFailure": {
+    "description": "Network error with technical details returned by the transport.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "languageOption": "{tag, select, en{English} pt{Portuguese} other{{autonym}}}",
+  "@languageOption": {
+    "description": "Language selector label. The en and pt options retain their established names. Other languages use their catalog name.",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "autonym": {
+        "type": "String"
+      }
+    }
+  },
+  "discordAttachmentRetriesLength": "Failed to download the attachment: received {received} of {expected} bytes after retries.",
+  "@discordAttachmentRetriesLength": {
+    "description": "Failure after retrying a Discord attachment with an incorrect length.",
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "expected": {
+        "type": "int"
+      }
+    }
+  },
+  "discordAttachmentRetriesEmpty": "Failed to download the attachment: empty response after retries.",
+  "@discordAttachmentRetriesEmpty": {
+    "description": "Failure after retries returned an empty Discord attachment."
+  },
+  "notificationChannelName": "Organessônium transfers",
+  "@notificationChannelName": {
+    "description": "Name of the gallery transfer notification channel."
+  },
+  "notificationChannelDescription": "Upload, download and gallery backup progress",
+  "@notificationChannelDescription": {
+    "description": "Description of the gallery transfer notification channel."
+  },
+  "notificationProgress": "{percent}% · {body}",
+  "@notificationProgress": {
+    "description": "Notification body containing a numeric percent and the current stage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "nativeSourceMissing": "No source file was provided.",
+  "@nativeSourceMissing": {
+    "description": "Message displayed when Android reports source missing."
+  },
+  "nativeVideoPathsMissing": "No video or destination was provided.",
+  "@nativeVideoPathsMissing": {
+    "description": "Message displayed when Android reports video paths missing."
+  },
+  "nativePickerBusy": "Another file picker is already open.",
+  "@nativePickerBusy": {
+    "description": "Message displayed when Android reports picker busy."
+  },
+  "nativePickerUriMissing": "The selected file has no URI.",
+  "@nativePickerUriMissing": {
+    "description": "Message displayed when Android reports picker uri missing."
+  },
+  "nativeSaveBusy": "Another file is already waiting for permission.",
+  "@nativeSaveBusy": {
+    "description": "Message displayed when Android reports save busy."
+  },
+  "nativeStoragePermissionDenied": "Permission to save to Downloads was denied.",
+  "@nativeStoragePermissionDenied": {
+    "description": "Message displayed when Android reports storage permission denied."
+  },
+  "nativeSourceVideoNotFound": "The source video was not found.",
+  "@nativeSourceVideoNotFound": {
+    "description": "Message displayed when Android reports source video not found."
+  }
+}

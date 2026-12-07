@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Organess&#x00F4;nium</string>
+    <string name="transfer_notification_channel_name">Transfer&#x00EA;ncias de arquivos</string>
+    <string name="transfer_notification_channel_description">Progresso persistente de uploads e downloads</string>
+    <string name="transfer_notification_title">Transfer&#x00EA;ncia em andamento</string>
+    <string name="transfer_notification_preparing">Preparando&#x2026;</string>
+    <string name="error_source_missing">Arquivo de origem não informado.</string>
+    <string name="error_video_paths_missing">Vídeo ou destino não informado.</string>
+    <string name="error_picker_busy">Outro seletor de arquivos já está aberto.</string>
+    <string name="error_picker_uri_missing">URI do arquivo selecionado ausente.</string>
+    <string name="error_save_busy">Outro arquivo já está aguardando permissão.</string>
+    <string name="error_download_space">Não há espaço suficiente em Downloads para salvar o arquivo.</string>
+    <string name="error_download_save">Não foi possível salvar o arquivo em Downloads.</string>
+    <string name="error_storage_permission_denied">Permissão para salvar em Downloads não concedida.</string>
+    <string name="error_source_video_not_found">Vídeo de origem não encontrado.</string>
+</resources>
