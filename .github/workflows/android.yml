@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      require_discord:
+        description: Require the Discord bot secret
+        type: boolean
+        required: true
+        default: true
 
 permissions:
   contents: read
@@ -91,23 +97,31 @@ jobs:
       - name: Exercise the installed release UI
         run: python3 tool/ci/android_ui.py smoke --apk "$RELEASE_APK"
 
+      - name: Check whether the Discord bot is configured
+        id: discord-config
+        if: github.repository == 'Matehfields/Organessonium-Mobile' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          REQUIRE_DISCORD: ${{ inputs.require_discord }}
+          ORGANESSONIUM_CI_BOT_TOKEN: ${{ secrets.ORGANESSONIUM_CI_BOT_TOKEN }}
+        run: |
+          if [ -n "$ORGANESSONIUM_CI_BOT_TOKEN" ]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$REQUIRE_DISCORD" = true ]; then
+            echo "::error::Save ORGANESSONIUM_CI_BOT_TOKEN in the android-discord environment."
+            exit 1
+          else
+            echo "::notice::Discord is awaiting its environment secret. This run verifies the release UI and APK only."
+          fi
+
       - name: Verify real Discord uploads and downloads through the app
         id: discord
-        if: github.repository == 'Matehfields/Organessonium-Mobile' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: steps.discord-config.outputs.available == 'true'
         env:
           ORGANESSONIUM_CI_BOT_TOKEN: ${{ secrets.ORGANESSONIUM_CI_BOT_TOKEN }}
           ORGANESSONIUM_CI_GUILD_ID: ${{ secrets.ORGANESSONIUM_CI_GUILD_ID }}
           ORGANESSONIUM_CI_RECOVERY: ${{ secrets.ORGANESSONIUM_CI_RECOVERY }}
           ORGANESSONIUM_CI_RECOVERY_PASSWORD: ${{ secrets.ORGANESSONIUM_CI_RECOVERY_PASSWORD }}
         run: |
-          if [ -z "$ORGANESSONIUM_CI_BOT_TOKEN" ]; then
-            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-              echo "::error::Save ORGANESSONIUM_CI_BOT_TOKEN in the android-discord environment."
-              exit 1
-            fi
-            echo "::notice::Discord is awaiting its environment secret. This run verifies the release UI and APK only."
-            exit 0
-          fi
           python3 tool/ci/android_ui.py discord
           echo 'verified=true' >> "$GITHUB_OUTPUT"
 
