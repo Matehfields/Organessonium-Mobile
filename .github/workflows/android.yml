@@ -83,16 +83,20 @@ jobs:
           sudo chmod a+rw /dev/kvm
           printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
             --name organessonium-ci --package 'system-images;android-35;google_apis;x86_64' --device medium_phone
+          adb start-server
+          emulator_log="$RUNNER_TEMP/emulator.log"
           nohup "$ANDROID_HOME/emulator/emulator" @organessonium-ci -port 5554 \
-            -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect \
-            > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          timeout 180 adb wait-for-device
+            -no-window -no-snapshot -noaudio -no-boot-anim -gpu software \
+            > "$emulator_log" 2>&1 &
+          emulator_pid=$!
           for attempt in {1..90}; do
-            if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; then
+            kill -0 "$emulator_pid" 2>/dev/null || break
+            if [ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then
               exit 0
             fi
             sleep 2
           done
+          tail -n 80 "$emulator_log"
           echo "::error::The Android emulator did not finish booting"
           exit 1
 
