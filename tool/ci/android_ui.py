@@ -96,6 +96,10 @@ class Android:
                     if key not in (BOT_SECRET, GUILD_SECRET, RECOVERY_SECRET, RECOVERY_PASSWORD)}
 
     def adb(self, *arguments, stdin=None, timeout=30, required=True):
+        operation = arguments[0]
+        if operation == "shell" and len(arguments) > 1:
+            command = "stdin" if stdin is not None else str(arguments[1]).split(" ", 1)[0]
+            operation = f"shell {command}"
         try:
             result = subprocess.run(
                 ["adb", "-s", self.serial, *map(str, arguments)],
@@ -104,9 +108,9 @@ class Android:
         except subprocess.TimeoutExpired:
             if not required:
                 return b""
-            raise CheckError(f"ADB timed out during {arguments[0]}.") from None
+            raise CheckError(f"ADB timed out during {operation}.") from None
         if result.returncode and required:
-            raise CheckError(f"ADB failed during {arguments[0]}.")
+            raise CheckError(f"ADB failed during {operation}.")
         return result.stdout if result.returncode == 0 else b""
 
     def nodes(self):
@@ -145,7 +149,7 @@ class Android:
     def write(self, value):
         # Credentials cross adb's stdin and stay out of commands and test logs.
         command = "input text " + shlex.quote(value.replace(" ", "%s")) + "\nexit\n"
-        self.adb("shell", stdin=command.encode(), timeout=30)
+        self.adb("shell", "-T", "sh", stdin=command.encode())
 
     def editor(self, *, native=False):
         return self.wait(
@@ -159,7 +163,7 @@ class Android:
         )
 
     def show_setup(self):
-        self.adb("shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity")
+        self.adb("shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity")
         self.label(SETUP_PROMPT, timeout=90)
 
     def scroll_up_content(self):
