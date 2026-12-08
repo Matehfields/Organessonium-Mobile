@@ -26,6 +26,7 @@ import 'transfer_concurrency_gate.dart';
 import 'transfer_recorder.dart';
 import 'transfer_manager.dart';
 import 'mp4_fast_start.dart';
+import 'serial_index_service.dart';
 import 'upload_preparation_gate.dart';
 
 class UploadService {
@@ -35,6 +36,10 @@ class UploadService {
 
   static bool canGroupFileSize(int size) =>
       size > 0 && size <= smallFileBatchMaxBytes;
+
+  static String nameKey(String name) =>
+      PathRules.cleanFileName(name).trim().toLowerCase();
+
   UploadService(
     this._discord,
     this._files,
@@ -62,8 +67,11 @@ class UploadService {
   bool generateVideoPreviews480p;
   final TransferManager? transferManager;
   final FolderSerialRepository? folderSerials;
+  late final _serialIndex = folderSerials == null
+      ? null
+      : SerialIndexService(folderSerials!);
+  Future<void> _serialPublications = Future<void>.value();
   final Map<String, List<OrganessoniumFile>> _remoteFolderEntries = {};
-  final Map<String, Future<List<OrganessoniumFile>>> _remoteFolderTasks = {};
   final Set<String> _touchedFolderIds = {};
 
   Set<String> get touchedFolderIds => Set.unmodifiable(_touchedFolderIds);
@@ -172,42 +180,27 @@ class UploadService {
         : oldId;
   }
 
-  Future<List<OrganessoniumFile>> refreshFolderEntries(String parentFolderId) {
-    final normalizedFolderId = parentFolderId.trim();
-    final running = _remoteFolderTasks[normalizedFolderId];
-    if (running != null) return running;
-    late final Future<List<OrganessoniumFile>> task;
-    task = _discord
-        .loadFolderEntries(folderId: normalizedFolderId)
-        .then((entries) {
-          final snapshot = List<OrganessoniumFile>.unmodifiable(entries);
-          _remoteFolderEntries[normalizedFolderId] = snapshot;
-          return snapshot;
-        })
-        .whenComplete(() {
-          if (identical(_remoteFolderTasks[normalizedFolderId], task)) {
-            _remoteFolderTasks.remove(normalizedFolderId);
-          }
-        });
-    _remoteFolderTasks[normalizedFolderId] = task;
-    return task;
-  }
-
   List<OrganessoniumFile> cachedFolderEntries(String parentFolderId) {
     return List<OrganessoniumFile>.unmodifiable(
       _remoteFolderEntries[parentFolderId.trim()] ?? const [],
     );
   }
 
-  /// Gallery lookup uses one folder serial and the local metadata cache.
+  /// Looks up names from the destination serial and confirmed local records.
   Future<List<OrganessoniumFile>> backupFolderEntries(String folderId) async {
     final files = await _files.list(parentFolderId: folderId);
     final serials = folderSerials;
     var serial = await serials?.loadFolder(folderId);
     if (serial == null && serials != null) {
-      final bytes = await _discord.downloadSerial(folderId);
-      if (bytes != null) {
-        serial = await serials.cacheDownloadedSerial(folderId, bytes);
+      final mapping = (await _discord.loadFolderIndex())[folderId];
+      if (mapping != null && mapping.serialMessageId.isNotEmpty) {
+        final bytes = await _discord.downloadSerial(
+          folderId,
+          expectedSha256: mapping.serialSha256,
+        );
+        if (bytes != null) {
+          serial = await serials.cacheDownloadedSerial(folderId, bytes);
+        }
       }
     }
     final entries = <String, OrganessoniumFile>{
@@ -230,22 +223,56 @@ class UploadService {
     return snapshot;
   }
 
-  Future<OrganessoniumFile?> readBackupCandidate(
-    OrganessoniumFile entry,
+  /// Publishes only the destinations changed by confirmed uploads.
+  Future<void> publishConfirmedEntries(
+    List<OrganessoniumFile> entries, {
+    List<OrganessoniumFile> previousEntries = const [],
+  }) {
+    if (entries.isEmpty) return Future<void>.value();
+    final operation = _serialPublications.then(
+      (_) => _publishConfirmedEntries(entries, previousEntries),
+    );
+    _serialPublications = operation.then<void>((_) {}, onError: (Object _) {});
+    return operation;
+  }
+
+  Future<void> _publishConfirmedEntries(
+    List<OrganessoniumFile> entries,
+    List<OrganessoniumFile> previousEntries,
   ) async {
-    try {
-      final current = await _discord.loadEntryDetails(
-        namesMessageId: entry.namesMessageId,
-        parentFolderId: entry.parentFolderId,
+    final serials = folderSerials;
+    final indexService = _serialIndex;
+    if (serials == null || indexService == null) return;
+    final byFolder = <String, List<OrganessoniumFile>>{};
+    for (final entry in entries) {
+      (byFolder[entry.parentFolderId] ??= []).add(entry);
+    }
+    for (final target in byFolder.entries) {
+      final folderId = target.key;
+      final mapping = (await _discord.loadFolderIndex())[folderId];
+      if (mapping == null || mapping.serialMessageId.isEmpty) continue;
+      final cached = await serials.loadCachedSerial(folderId);
+      if (cached == null || cached.sha256 != mapping.serialSha256) {
+        final bytes = await _discord.downloadSerial(
+          folderId,
+          expectedSha256: mapping.serialSha256,
+        );
+        if (bytes == null) continue;
+        await serials.cacheDownloadedSerial(folderId, bytes);
+      }
+      final result = await indexService.applyFolderChanges(
+        folderId: folderId,
+        upserts: target.value,
+        previousEntries: previousEntries,
       );
-      return current.id == entry.id &&
-              current.isFile &&
-              current.parentFolderId == entry.parentFolderId
-          ? current
-          : null;
-    } on DiscordRestException catch (error) {
-      if (error.statusCode == 404) return null;
-      rethrow;
+      if (result == null || !result.changed) continue;
+      final discord = _discord;
+      final updates = {folderId: result.bytes};
+      if (discord is DiscordRestStorageService) {
+        await discord.synchronizeSerials(updates, verifiedMapping: mapping);
+      } else {
+        await discord.synchronizeSerials(updates);
+      }
     }
   }
 
@@ -549,11 +576,10 @@ class UploadService {
     bool publishSerial = true,
     List<OrganessoniumFile>? existingEntries,
   }) async {
-    final remote =
-        existingEntries ?? await refreshFolderEntries(parentFolderId);
-    final existing = remote.where((entry) {
+    final known = existingEntries ?? await backupFolderEntries(parentFolderId);
+    final existing = known.where((entry) {
       return entry.isFolder &&
-          entry.name == name &&
+          nameKey(entry.name) == nameKey(name) &&
           entry.parentFolderId == parentFolderId &&
           entry.deviceType == deviceType;
     });

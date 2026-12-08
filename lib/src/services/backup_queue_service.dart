@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:battery_plus/battery_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
+import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 
 import '../l10n/app_locale.dart';
@@ -15,7 +17,6 @@ import '../models/metadata_entry.dart';
 import '../models/organessonium_file.dart';
 import '../repositories/backup_queue_repository.dart';
 import '../utils/path_rules.dart';
-import 'content_checksum_service.dart';
 import 'media_store_service.dart';
 import 'notification_progress_service.dart';
 import 'upload_service.dart';
@@ -114,8 +115,8 @@ class BackupQueueService {
     }
 
     const root = organessoniumSynchronizedRootFolderId;
-    final candidatesBySize = <int, List<OrganessoniumFile>>{};
-    final verifiedCandidates = <String, Future<OrganessoniumFile?>>{};
+    final confirmedEntries = <OrganessoniumFile>[];
+    final namesInFlight = <String, Future<void>>{};
 
     OrganessoniumFile? matchingDeviceFolder(List<OrganessoniumFile> entries) =>
         entries
@@ -131,36 +132,36 @@ class BackupQueueService {
             .firstOrNull;
 
     Future<OrganessoniumFile> synchronizedDeviceFolder() async {
-      final cached = matchingDeviceFolder(
-        await _uploads.backupFolderEntries(root),
-      );
-      if (cached != null) return cached;
-      await ensureRunning();
-      final remote = await _uploads.refreshFolderEntries(root);
-      final found = matchingDeviceFolder(remote);
+      final entries = await _uploads.backupFolderEntries(root);
+      final found = matchingDeviceFolder(entries);
       if (found != null) return found;
       await ensureRunning();
-      return _uploads.ensureFolder(
+      final created = await _uploads.ensureFolder(
         name: deviceIdentity.name,
         parentPath: organessoniumSynchronizedRootPath,
         parentFolderId: root,
         deviceType: deviceIdentity.type,
-        publishSerial: false,
-        existingEntries: remote,
+        existingEntries: entries,
       );
+      confirmedEntries.add(created);
+      return created;
     }
 
     // Resolve shared prerequisites once, before claiming items. A failed
     // serial or folder lookup must not use every file's retry allowance.
     final synchronizedFolder = await synchronizedDeviceFolder();
     await ensureRunning();
+    final existingByName = <String, OrganessoniumFile>{};
     for (final entry in await _uploads.backupFolderEntries(
       synchronizedFolder.id,
     )) {
       if (entry.isFile &&
           entry.parentFolderId == synchronizedFolder.id &&
           entry.namesMessageId.isNotEmpty) {
-        (candidatesBySize[entry.sizeBytes] ??= []).add(entry);
+        existingByName.putIfAbsent(
+          UploadService.nameKey(entry.name),
+          () => entry,
+        );
       }
     }
     await ensureRunning();
@@ -203,6 +204,9 @@ class BackupQueueService {
         processable.length,
       );
       final itemLabel = '$label - ${current.fileName}';
+      String? nameKey;
+      Future<void>? previousUpload;
+      Completer<void>? nameDone;
 
       try {
         onItemProgress?.call(current, index + 1, processable.length);
@@ -233,36 +237,23 @@ class BackupQueueService {
           current = current.copyWith(status: BackupQueueStatus.skipped);
           return;
         }
-        final before = await sourceFile.stat();
         current = current.copyWith(
           localPath: sourceFile.path,
-          sizeBytes: before.size,
+          sizeBytes: await sourceFile.length(),
         );
-        OrganessoniumFile? duplicate;
-        final candidates = candidatesBySize[before.size];
-        if (candidates != null && candidates.isNotEmpty) {
-          final hash = await const ContentChecksumService().wholeFileSha256(
-            sourceFile,
-          );
-          await ensureRunning();
-          final after = await sourceFile.stat();
-          if (before.size != after.size || before.modified != after.modified) {
-            throw StateError(_messages.galleryItemUnavailable);
-          }
-          for (final entry in candidates.toList(growable: false)) {
-            await ensureRunning();
-            final knownHash = entry.checksums?.sha256;
-            if (knownHash != null && knownHash != hash) continue;
-            final verified = await (verifiedCandidates[entry.namesMessageId] ??=
-                _uploads.readBackupCandidate(entry));
-            if (verified?.sizeBytes == before.size &&
-                verified?.checksums?.sha256 == hash) {
-              duplicate = verified;
-              break;
-            }
-          }
+        nameKey = UploadService.nameKey(p.basename(sourceFile.path));
+        previousUpload = namesInFlight[nameKey];
+        nameDone = Completer<void>();
+        namesInFlight[nameKey] = nameDone.future;
+        if (previousUpload != null) {
+          await Future.any<void>([
+            previousUpload,
+            if (cancelToken != null)
+              cancelToken.whenCancel.then<void>((error) => throw error),
+          ]).timeout(UploadService.queueWait);
         }
-
+        await ensureRunning();
+        final duplicate = existingByName[nameKey];
         if (duplicate != null) {
           await _uploads.cacheExistingBackupFile(duplicate);
           current = current.copyWith(
@@ -347,8 +338,8 @@ class BackupQueueService {
         );
         activeProgress[index] = 1;
         uploadedCount++;
-        (candidatesBySize[uploaded.sizeBytes] ??= []).add(uploaded);
-        verifiedCandidates[uploaded.namesMessageId] = Future.value(uploaded);
+        existingByName[nameKey] = uploaded;
+        confirmedEntries.add(uploaded);
       } catch (error) {
         final canceled = await stopped();
         final unavailable =
@@ -370,6 +361,17 @@ class BackupQueueService {
           failedCount++;
         }
       } finally {
+        if (nameDone != null) {
+          final completion = nameDone.future;
+          nameDone.complete(previousUpload);
+          unawaited(
+            completion.then((_) {
+              if (identical(namesInFlight[nameKey], completion)) {
+                namesInFlight.remove(nameKey);
+              }
+            }),
+          );
+        }
         current = current.copyWith(clearRetry: true);
         var applyOutcome = false;
         var saved = false;
@@ -426,9 +428,13 @@ class BackupQueueService {
         }
         final indexes = [index];
         if (canGroup(index)) {
+          final names = {UploadService.nameKey(processable[index].fileName)};
           while (indexes.length < UploadService.smallBatchLimit &&
               nextIndex < processable.length &&
-              canGroup(nextIndex)) {
+              canGroup(nextIndex) &&
+              names.add(
+                UploadService.nameKey(processable[nextIndex].fileName),
+              )) {
             indexes.add(nextIndex++);
           }
         }
@@ -445,12 +451,14 @@ class BackupQueueService {
     final workerCount = maxConcurrentUploads
         .clamp(1, processable.length)
         .toInt();
-    await _uploads.withBatch(
-      () => Future.wait(
+    await _uploads.withBatch(() async {
+      await Future.wait(
         List<Future<void>>.generate(workerCount, (_) => worker()),
-      ),
-      cancelToken: cancelToken,
-    );
+      );
+      if (!await stopped()) {
+        await _uploads.publishConfirmedEntries(confirmedEntries);
+      }
+    }, cancelToken: cancelToken);
 
     if (interrupted || await stopped()) {
       await _notifications.cancel(notificationId);
@@ -482,7 +490,7 @@ class BackupQueueService {
       state: failedCount == 0 ? BackupRunState.idle : BackupRunState.error,
       uploaded: uploadedCount,
       failed: failedCount,
-      folderIds: {root, synchronizedFolder.id},
+      folderIds: {for (final entry in confirmedEntries) entry.parentFolderId},
     );
   }
 

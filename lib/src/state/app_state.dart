@@ -247,7 +247,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void>? _startupIndexTask;
   Object? _initialRootRead;
   Future<void>? _startupMetadataScanTask;
-  Timer? _maintenanceTimer;
   bool _metadataRescanRequested = false;
   bool _startupSerialHydrationAttempted = false;
   final Map<String, PendingDeletionBatch> _pendingDeletionBatches = {};
@@ -939,7 +938,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
             serial = remote;
             downloaded = true;
           }
-        } else if (serial == null && index[id] != null) {
+        } else if (serial == null &&
+            index[id] != null &&
+            (id == organessoniumRootFolderId || id == _currentFolderId)) {
           final reconciled = await _reconcileFolderFromDiscord(
             folderId: id,
             folderPath: path,
@@ -952,8 +953,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           if (reconciled != null) {
             serial = await _folderSerialRepository.loadFolder(id);
           }
-        } else if (descriptor == null && serial != null) {
-          // A cached serial without a remote descriptor still needs an audit.
+        } else if (descriptor == null) {
+          // Opening a legacy folder can rebuild its index on demand.
           allSerialsVerified = false;
         }
       } catch (error, stackTrace) {
@@ -2044,8 +2045,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _folderMutationRevisions.clear();
     _startupIndexTask = null;
     _startupMetadataScanTask = null;
-    _maintenanceTimer?.cancel();
-    _maintenanceTimer = null;
     _metadataRescanRequested = false;
     _startupSerialHydrationAttempted = false;
     _pendingRemoteSerialHashes.clear();
@@ -2258,10 +2257,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         .whenComplete(() {
           if (!identical(_startupIndexTask, task)) return;
           _startupIndexTask = null;
-          _scheduleBackgroundMaintenance(
-            recoverPending: true,
-            deferJanitor: hasCompleteLibrarySummary,
-          );
+          _scheduleBackgroundMaintenance(recoverPending: true);
         });
     _startupIndexTask = task;
     unawaited(task);
@@ -2380,19 +2376,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       unawaited(_runGalleryBackup(requestPermission: false));
     }
     await serialCheck;
-    final storage = _discord;
-    if (!readOnlyPhoneVerification && storage is SharedStorageTransport) {
-      unawaited(
-        (storage as SharedStorageTransport)
-            .recoverSharedStorage(_persistentTransfers)
-            .catchError((Object error) async {
-              await _debugLog.log(
-                'storage.recovery.pending',
-                fields: {'error': error.toString()},
-              );
-            }),
-      );
-    }
   }
 
   MaintenanceIndexAudit? get latestIndexAudit => switch (_discord) {
@@ -2407,13 +2390,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       !readOnlyPhoneVerification;
   bool get indexAuditRunning => _startupMetadataScanTask != null;
 
-  void requestIndexAudit() =>
-      _scheduleBackgroundMaintenance(againIfRunning: true);
+  void requestIndexAudit() => _scheduleBackgroundMaintenance(audit: true);
 
   void _scheduleBackgroundMaintenance({
-    bool againIfRunning = false,
     bool recoverPending = false,
-    bool deferJanitor = false,
+    bool audit = false,
   }) {
     final discord = _discord;
     if (phoneUploadVerification ||
@@ -2424,11 +2405,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         _startupIndexTask != null) {
       return;
     }
-    _maintenanceTimer ??= Timer.periodic(const Duration(minutes: 15), (_) {
-      _scheduleBackgroundMaintenance();
-    });
+    if (audit) _metadataRescanRequested = true;
     if (_startupMetadataScanTask != null) {
-      if (againIfRunning) _metadataRescanRequested = true;
       return;
     }
     late final Future<void> task;
@@ -2444,8 +2422,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
                     );
                   }
                   do {
-                    final runJanitor =
-                        !deferJanitor || _metadataRescanRequested;
+                    final runAudit = _metadataRescanRequested;
                     _metadataRescanRequested = false;
                     if (recoverPending && !readOnlyPhoneVerification) {
                       await discord.recoverPendingSerialPublications(
@@ -2467,10 +2444,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
                         _notificationDisposed) {
                       return;
                     }
+                    if (!runAudit) continue;
+                    if (!readOnlyPhoneVerification &&
+                        discord is SharedStorageTransport) {
+                      await (discord as SharedStorageTransport)
+                          .recoverSharedStorage(_persistentTransfers);
+                    }
                     final revision = _librarySummaryRevision;
                     final metadataSnapshot =
-                        runJanitor &&
-                            !readOnlyPhoneVerification &&
+                        !readOnlyPhoneVerification &&
                             discord is DiscordMaintenanceStorage
                         ? MaintenanceMetadataSnapshot()
                         : null;
@@ -2479,8 +2461,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
                         _notificationDisposed) {
                       return;
                     }
-                    if (runJanitor &&
-                        !readOnlyPhoneVerification &&
+                    if (!readOnlyPhoneVerification &&
                         discord is DiscordMaintenanceStorage) {
                       await (discord as DiscordMaintenanceStorage).runJanitor(
                         transfers: _persistentTransfers,
@@ -3973,12 +3954,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       if (refreshEpoch == _refreshFromDiscordEpoch) {
         _serverLoading = false;
         _setBusy(false);
-        _scheduleBackgroundMaintenance(againIfRunning: countEntireLibrary);
       }
     }
   }
 
-  /// Requests the secondary metadata pass when the drawer has no totals yet.
+  /// Reads cached serial totals when the drawer has no complete summary yet.
   Future<void> ensureCompleteLibrarySummary() {
     if (_completeLibrarySummary != null ||
         !_settings.isConfigured ||
@@ -3986,8 +3966,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         _offline) {
       return Future<void>.value();
     }
-    _scheduleBackgroundMaintenance();
-    return _startupMetadataScanTask ?? Future<void>.value();
+    return _startupIndexTask ?? _restoreCachedLibrarySummary();
   }
 
   void _setCompleteLibrarySummary(LibraryStorageSummary summary) {
@@ -4014,9 +3993,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
-  String _uploadNameKey(String name) {
-    return PathRules.cleanFileName(name).trim().toLowerCase();
-  }
+  String _uploadNameKey(String name) => UploadService.nameKey(name);
 
   Map<PickedFileSource, OrganessoniumFile?> _findUploadConflicts(
     Iterable<PickedFileSource> sources, {
@@ -4030,12 +4007,21 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       }
       existingByName.putIfAbsent(_uploadNameKey(entry.name), () => entry);
     }
+    final pendingNames = {
+      for (final transfer in _persistentTransfers)
+        if (!transfer.isTerminal &&
+            transfer.transferType == PersistentTransferType.upload &&
+            transfer.targetFolderId == parentFolderId)
+          _uploadNameKey(transfer.fileName),
+    };
     final conflicts = <PickedFileSource, OrganessoniumFile?>{};
     final selectedNames = <String>{};
     for (final source in sources) {
       final key = _uploadNameKey(source.displayName);
       final existing = existingByName[key];
-      if (!selectedNames.add(key) || existing != null) {
+      if (!selectedNames.add(key) ||
+          existing != null ||
+          pendingNames.contains(key)) {
         conflicts[source] = existing;
       }
     }
@@ -4343,6 +4329,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final unrecorded = <String>{};
     var nextIndex = 0;
     var uploaded = 0;
+    final confirmed = <OrganessoniumFile>[];
+    final previousEntries = <OrganessoniumFile>[];
 
     for (var index = selection.failures.length - 1; index >= 0; index--) {
       final failure = selection.failures[index];
@@ -4438,19 +4426,20 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         if (job.cancelToken.isCancelled) {
           throw job.cancelToken.cancelError!;
         }
+        final replacing = job.replace
+            ? _findUploadConflict(
+                    source.displayName,
+                    parentFolderId: parentFolderId,
+                  ) ??
+                  job.existing
+            : null;
         final cachedUpload = await _uploadBatchFile(
           transferId: job.id,
           uploadService: uploadService,
           file: currentFile.file,
           logicalPath: logicalPath,
           parentFolderId: parentFolderId,
-          replacing: job.replace
-              ? _findUploadConflict(
-                      source.displayName,
-                      parentFolderId: parentFolderId,
-                    ) ??
-                    job.existing
-              : null,
+          replacing: replacing,
           cancelToken: job.cancelToken,
           slotHeld: !grouped,
           onProgress: (progress, message) {
@@ -4463,6 +4452,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           },
         );
         uploaded++;
+        confirmed.add(cachedUpload);
+        if (replacing != null) previousEntries.add(replacing);
         _updateTransfer(
           job.id,
           status: TransferStatus.done,
@@ -4565,10 +4556,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         () => Future.wait(List.generate(workerCount, (_) => worker())),
       );
     }
-    if (uploaded > 0) {
-      await _refreshAfterMutation(
-        folderIds: [parentFolderId],
-        background: true,
+    if (confirmed.isNotEmpty) {
+      unawaited(
+        _publishUploadSerials(uploadService, confirmed, previousEntries),
       );
     }
     await _refreshPersistentTransfers();
@@ -4877,9 +4867,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         resultFile: cachedUpload,
       );
       if (refreshAfter) {
-        await _refreshAfterMutation(
-          folderIds: [parentFolderId],
-          background: true,
+        unawaited(
+          _publishUploadSerials(uploadService, [cachedUpload], [?replacing]),
         );
       }
     } catch (error) {
@@ -8070,6 +8059,25 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     );
   }
 
+  Future<void> _publishUploadSerials(
+    UploadService uploads,
+    List<OrganessoniumFile> confirmed,
+    List<OrganessoniumFile> previousEntries,
+  ) async {
+    try {
+      await uploads.publishConfirmedEntries(
+        confirmed,
+        previousEntries: previousEntries,
+      );
+    } catch (error, stackTrace) {
+      await _debugLog.log(
+        'serial.upload.publication_error',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
   Future<void> _refreshAfterMutation({
     Iterable<String> folderIds = const <String>[],
     bool background = false,
@@ -8475,32 +8483,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _backupSummary = await _backupQueueRepository.summary();
       if (result.process.state == BackupRunState.idle ||
           result.process.state == BackupRunState.error) {
-        final deviceFolders =
-            _uploadService?.cachedFolderEntries(
-              organessoniumSynchronizedRootFolderId,
-            ) ??
-            const <OrganessoniumFile>[];
-        for (final folderId in result.process.folderIds) {
-          if (cancelToken.isCancelled) return;
-          final folder = deviceFolders
-              .where((entry) => entry.isFolder && entry.id == folderId)
-              .firstOrNull;
-          await _reconcileFolderFromDiscord(
-            folderId: folderId,
-            folder: folder,
-            folderPath: folder == null
-                ? _folderPathById[folderId] ?? organessoniumSynchronizedRootPath
-                : PathRules.childPath(
-                    parentPath: folder.path,
-                    childName: folder.name,
-                  ),
-            notify: folderId == _currentFolderId,
-            reconcileFavorites: false,
-            requireCompleteRead: true,
-          );
-        }
-        await _remoteSerialSyncQueue;
-        if (!cancelToken.isCancelled && _backupSummary.pending == 0) {
+        if (!cancelToken.isCancelled &&
+            result.process.folderIds.isNotEmpty &&
+            _backupSummary.pending == 0) {
           await _uploadService?.archiveBackupFolders(result.process.folderIds);
         }
       }
@@ -8896,7 +8881,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void dispose() {
     _notificationDisposed = true;
-    _maintenanceTimer?.cancel();
     unawaited(_closeVideoPreviews());
     _transferNotificationTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);

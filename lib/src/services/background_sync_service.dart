@@ -10,8 +10,6 @@ import '../config/phone_verification.dart';
 import '../l10n/app_locale.dart';
 import '../l10n/app_strings.dart';
 import '../models/gallery_backup_settings.dart';
-import '../models/metadata_entry.dart';
-import '../models/organessonium_file.dart';
 import '../repositories/backup_queue_repository.dart';
 import '../repositories/file_repository.dart';
 import '../repositories/folder_serial_repository.dart';
@@ -31,7 +29,6 @@ import 'local_cache_manager.dart';
 import 'media_scanner_service.dart';
 import 'media_store_service.dart';
 import 'notification_progress_service.dart';
-import 'serial_index_service.dart';
 import 'upload_service.dart';
 import 'transfer_concurrency_gate.dart';
 import 'transfer_manager.dart';
@@ -176,48 +173,10 @@ Future<bool> runGalleryBackupWorker() async {
   final summary = await queue.summary();
   if ((result.process.state == BackupRunState.idle ||
           result.process.state == BackupRunState.error) &&
-      result.process.folderIds.isNotEmpty) {
-    final serialIndex = SerialIndexService(serialRepository);
-    final remoteCatalog = await discord.loadSerialCatalog();
-    final folderMetadata = <String, OrganessoniumFile>{
-      for (final entry in uploads.cachedFolderEntries(
-        organessoniumSynchronizedRootFolderId,
-      ))
-        if (entry.isFolder) entry.id: entry,
-    };
-    final updates = <String, Uint8List>{};
-    for (final folderId in result.process.folderIds) {
-      if (!await stillConfigured()) return true;
-      final entries = await discord.loadFolderEntries(
-        folderId: folderId,
-        requireCompleteRead: true,
-      );
-      final metadata = folderMetadata[folderId];
-      final parentFolderId = folderId == organessoniumSynchronizedRootFolderId
-          ? organessoniumRootFolderId
-          : metadata?.parentFolderId ?? organessoniumSynchronizedRootFolderId;
-      final folderName = folderId == organessoniumSynchronizedRootFolderId
-          ? 'synchronized'
-          : metadata?.name ?? folderId;
-      final result = await serialIndex.reconcileFolder(
-        folderId: folderId,
-        parentFolderId: parentFolderId,
-        folderName: folderName,
-        children: entries,
-      );
-      if (result.changed ||
-          remoteCatalog[folderId]?.sha256.toLowerCase() !=
-              result.sha256.toLowerCase()) {
-        updates[folderId] = result.bytes;
-      }
-    }
-    if (updates.isNotEmpty) {
-      if (!await stillConfigured()) return true;
-      await discord.synchronizeSerials(updates);
-    }
-    if (summary.pending == 0 && await stillConfigured()) {
-      await uploads.archiveBackupFolders(result.process.folderIds);
-    }
+      result.process.folderIds.isNotEmpty &&
+      summary.pending == 0 &&
+      await stillConfigured()) {
+    await uploads.archiveBackupFolders(result.process.folderIds);
   }
   return result.process.failed == 0;
 }

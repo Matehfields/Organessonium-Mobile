@@ -562,7 +562,9 @@ extension _SharedUploadTransport on DiscordRestStorageService {
         return uploaded;
       }
       onProgress?.call(.999, _messages.finalizingUpload);
-      final claim = await _shared.claim(uploaded);
+      // A new batch only has unpublished file IDs. Its reservation already
+      // protects the payloads through the first metadata publication.
+      final claim = smallUpload == null ? await _shared.claim(uploaded) : null;
       try {
         final saved = await UploadDiagnostics.measure(
           UploadStage.publication,
