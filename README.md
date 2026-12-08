@@ -30,7 +30,9 @@ For general installation, `flutter build apk --release` produces a universal APK
 
 [Android CI](.github/workflows/android.yml) checks pull requests, pushes to `main` and published GitHub Releases. It analyzes the locked dependencies and saves `android-release-apk` as soon as `flutter build apk --release` succeeds. Later steps check the packaged ARM 32-bit, ARM 64-bit and x86-64 libraries and exercise the installed app on a fresh Android emulator. The check covers startup, the native token editor, Security and a cold restart. A failed UI check saves a screenshot, focused window information and emulator diagnostics before the Discord credential step.
 
-Publishing a GitHub Release runs the same checks for the tagged version. A successful run attaches `Organessonium-Android-test.apk` to the release. Each CI build uses a temporary signing key for test installations. Distributing updates requires the signing key that matches the installed app.
+Publishing a GitHub Release runs the same checks for the tagged version. The CI installation uses a temporary signing key. The downloadable release asset `Organessonium-Android.apk` always uses the app's distribution certificate. Attach an APK signed with the existing distribution key when preparing the release. The workflow verifies its certificate after the Android checks.
+
+For automatic attachment, configure `ANDROID_RELEASE_KEYSTORE_BASE64`, `ANDROID_RELEASE_STORE_PASSWORD`, `ANDROID_RELEASE_KEY_ALIAS` and `ANDROID_RELEASE_KEY_PASSWORD` as secrets in the `android-release` environment. When a release has no APK attached, the publication job signs the successfully tested build with that key, verifies the distribution certificate and uploads the signed APK. Keep the keystore and passwords out of Git and build artifacts.
 
 ### Real Discord regression
 

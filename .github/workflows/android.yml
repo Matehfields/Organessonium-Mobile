@@ -176,28 +176,81 @@ jobs:
           ORGANESSONIUM_CI_RECOVERY_PASSWORD: ${{ secrets.ORGANESSONIUM_CI_RECOVERY_PASSWORD }}
         run: python3 tool/ci/android_ui.py discord
 
-  publish-test-apk:
-    name: Attach the tested APK to the GitHub Release
+  publish-release-apk:
+    name: Publish the Android APK with the distribution certificate
     if: github.event_name == 'release' && github.repository == 'Matehfields/Organessonium-Mobile'
     needs: android
     runs-on: ubuntu-24.04
+    environment: android-release
     permissions:
       actions: read
       contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      RELEASE_ASSET: Organessonium-Android.apk
+      RELEASE_CERTIFICATE_SHA256: b5b50039498b2aaa9bb42bada5cd87ed3b3ad8f51f37e0044deb2b7223b85e20
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: android-release-apk
-          path: ${{ runner.temp }}/android-test-build
-      - name: Publish the APK asset
+      - name: Check for an attached release APK
+        id: release-asset
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          cd "$RUNNER_TEMP/android-test-build"
-          asset=Organessonium-Android-test.apk
           assets="$(gh release view --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' -- "$RELEASE_TAG")"
-          if ! printf '%s\n' "$assets" | grep -Fxq "$asset"; then
-            mv app-release.apk "$asset"
-            gh release upload --repo "$GITHUB_REPOSITORY" -- "$RELEASE_TAG" "$asset"
+          if printf '%s\n' "$assets" | grep -Fxq "$RELEASE_ASSET"; then
+            echo 'exists=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.release-asset.outputs.exists != 'true'
+        with:
+          name: android-release-apk
+          path: ${{ runner.temp }}/android-ci-build
+
+      - name: Locate Android APK signing tools
+        run: |
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          if [ ! -x "$tools/apksigner" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
+          fi
+          echo "$tools" >> "$GITHUB_PATH"
+
+      - name: Sign the tested APK with the distribution key
+        if: steps.release-asset.outputs.exists != 'true'
+        env:
+          ANDROID_RELEASE_KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          ANDROID_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_STORE_PASSWORD }}
+          ANDROID_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+          ANDROID_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+        run: |
+          : "${ANDROID_RELEASE_KEYSTORE_BASE64:?Configure the android-release signing secrets or attach the distribution-signed APK.}"
+          : "${ANDROID_RELEASE_STORE_PASSWORD:?Missing the release keystore password.}"
+          : "${ANDROID_RELEASE_KEY_ALIAS:?Missing the release key alias.}"
+          : "${ANDROID_RELEASE_KEY_PASSWORD:?Missing the release key password.}"
+          umask 077
+          store="$(mktemp "$RUNNER_TEMP/android-release-keystore.XXXXXX")"
+          trap 'rm -f -- "$store"' EXIT
+          printf '%s' "$ANDROID_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$store"
+          unset ANDROID_RELEASE_KEYSTORE_BASE64
+          apksigner sign --ks "$store" --ks-key-alias "$ANDROID_RELEASE_KEY_ALIAS" \
+            --ks-pass env:ANDROID_RELEASE_STORE_PASSWORD --key-pass env:ANDROID_RELEASE_KEY_PASSWORD \
+            --v4-signing-enabled false --out "$RUNNER_TEMP/$RELEASE_ASSET" \
+            "$RUNNER_TEMP/android-ci-build/app-release.apk"
+
+      - name: Verify the distribution certificate and publish the release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET_EXISTS: ${{ steps.release-asset.outputs.exists }}
+        run: |
+          if [ "$ASSET_EXISTS" = true ]; then
+            gh release download --repo "$GITHUB_REPOSITORY" --pattern "$RELEASE_ASSET" --dir "$RUNNER_TEMP" -- "$RELEASE_TAG"
+          fi
+          apk="$RUNNER_TEMP/$RELEASE_ASSET"
+          certificate="$(apksigner verify --verbose --print-certs "$apk")"
+          if ! printf '%s\n' "$certificate" | grep -Fxq 'Number of signers: 1' ||
+             ! printf '%s\n' "$certificate" | grep -Fxq "Signer #1 certificate SHA-256 digest: $RELEASE_CERTIFICATE_SHA256"; then
+            echo '::error::The APK must use the Organessonium distribution certificate.'
+            exit 1
+          fi
+          if [ "$ASSET_EXISTS" != true ]; then
+            gh release upload --repo "$GITHUB_REPOSITORY" -- "$RELEASE_TAG" "$apk"
           fi
