@@ -247,6 +247,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void>? _startupIndexTask;
   Object? _initialRootRead;
   Future<void>? _startupMetadataScanTask;
+  final _indexAuditProgress = ValueNotifier<MaintenanceAuditProgress?>(null);
   bool _metadataRescanRequested = false;
   bool _startupSerialHydrationAttempted = false;
   final Map<String, PendingDeletionBatch> _pendingDeletionBatches = {};
@@ -1293,6 +1294,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           }
 
           void onProgress(int scanned, int found) {
+            metadataSnapshot?.metadataPageRead(folderId, scanned);
             if (reportProgress && folderId == _currentFolderId) {
               _serverScannedMessages = scanned;
               _serverLoadMessage = _messages.updatingFolderItems(found);
@@ -1306,6 +1308,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
                   onReadError: onReadError,
                   onProgress: onProgress,
                   requireCompleteRead: requireCompleteRead,
+                  onAuditEntry: metadataSnapshot?.observeEntry,
                   onVerifiedRead:
                       metadataSnapshot == null && verifiedMapping == null
                       ? null
@@ -2045,6 +2048,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _folderMutationRevisions.clear();
     _startupIndexTask = null;
     _startupMetadataScanTask = null;
+    _indexAuditProgress.value = null;
     _metadataRescanRequested = false;
     _startupSerialHydrationAttempted = false;
     _pendingRemoteSerialHashes.clear();
@@ -2386,9 +2390,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   bool get canRunIndexAudit =>
       _discord is DiscordRestStorageService &&
       !_offline &&
+      _startupIndexTask == null &&
       !phoneUploadVerification &&
       !readOnlyPhoneVerification;
-  bool get indexAuditRunning => _startupMetadataScanTask != null;
+  bool get indexAuditRunning => _indexAuditProgress.value != null;
+  ValueListenable<MaintenanceAuditProgress?> get indexAuditProgress =>
+      _indexAuditProgress;
 
   void requestIndexAudit() => _scheduleBackgroundMaintenance(audit: true);
 
@@ -2405,7 +2412,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         _startupIndexTask != null) {
       return;
     }
-    if (audit) _metadataRescanRequested = true;
+    if (audit) {
+      _metadataRescanRequested = true;
+      _indexAuditProgress.value ??= const MaintenanceAuditProgress();
+    }
     if (_startupMetadataScanTask != null) {
       return;
     }
@@ -2454,7 +2464,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
                     final metadataSnapshot =
                         !readOnlyPhoneVerification &&
                             discord is DiscordMaintenanceStorage
-                        ? MaintenanceMetadataSnapshot()
+                        ? MaintenanceMetadataSnapshot(
+                            onProgress: (progress) {
+                              if (!_notificationDisposed &&
+                                  identical(_startupMetadataScanTask, task) &&
+                                  identical(discord, _discord)) {
+                                _indexAuditProgress.value = progress;
+                              }
+                            },
+                          )
                         : null;
                     await _scanStartupMetadata(metadataSnapshot);
                     if (!identical(discord, _discord) ||
@@ -2496,7 +2514,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
             .whenComplete(() {
               if (identical(_startupMetadataScanTask, task)) {
                 _startupMetadataScanTask = null;
-                if (!_notificationDisposed) notifyListeners();
+                if (!_notificationDisposed) {
+                  _indexAuditProgress.value = null;
+                  notifyListeners();
+                }
               }
             });
     _startupMetadataScanTask = task;
@@ -2544,6 +2565,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       index = await discord.loadFolderIndex();
     }
     final canRepair = allFoldersRead && !readOnlyPhoneVerification;
+    metadataSnapshot?.beginPhase(
+      MaintenanceAuditPhase.readingMetadata,
+      total: index.entries.values
+          .where(
+            (mapping) =>
+                mapping.threadId.isNotEmpty &&
+                !mapping.isFavorites &&
+                mapping.folderId != storageJournalFolderId,
+          )
+          .length,
+    );
     var allFavoriteSourcesRead = allFoldersRead;
     var checkedDetachedMappings = false;
     final favorites = <String, OrganessoniumFile>{};
@@ -2618,8 +2650,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
               return;
             }
             _FolderMetadataRead? read;
+            final mapping = index[target.id];
             try {
-              final mapping = index[target.id];
               if (mapping != null) {
                 if (canRepair &&
                     mapping.serialMessageId.isNotEmpty &&
@@ -2667,6 +2699,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
               );
             }
             if (!identical(discord, _discord) || _notificationDisposed) return;
+            if (metadataSnapshot != null &&
+                mapping != null &&
+                mapping.threadId.isNotEmpty) {
+              for (final entry in read?.entries ?? const <OrganessoniumFile>[]) {
+                metadataSnapshot.observeEntry(entry);
+              }
+              metadataSnapshot.finishUnit();
+            }
             if (read == null || read.error != null) {
               if (target.countInLibrary) allFoldersRead = false;
               if (target.live) allFavoriteSourcesRead = false;
@@ -8896,6 +8936,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _presenceService.dispose();
     _transferNotificationService.dispose();
     _serverLoadMessageNotifier.dispose();
+    _indexAuditProgress.dispose();
     _searchCatalogRevision.dispose();
     super.dispose();
   }

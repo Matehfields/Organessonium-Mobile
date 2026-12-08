@@ -32,6 +32,17 @@ extension _DiscordMaintenance on DiscordRestStorageService {
     var unverified = 0;
     var completeRegistry = true;
 
+    metadataSnapshot?.beginPhase(
+      MaintenanceAuditPhase.checkingSerials,
+      total: index.entries.values
+          .where(
+            (mapping) =>
+                mapping.folderId != storageJournalFolderId &&
+                !mapping.isFavorites,
+          )
+          .length,
+    );
+
     // Inspect every mapped folder, including Trash and disconnected folders.
     // Keep unreadable records distinct from confirmed inconsistent records.
     for (final mapping in index.entries.values) {
@@ -90,6 +101,7 @@ extension _DiscordMaintenance on DiscordRestStorageService {
                 complete = false;
               }
               folder.add(entry);
+              metadataSnapshot?.observeEntry(entry);
             } catch (_) {
               unverified++;
               complete = false;
@@ -145,6 +157,7 @@ extension _DiscordMaintenance on DiscordRestStorageService {
           unverified++;
         }
       }
+      metadataSnapshot?.finishUnit();
     }
     for (final mapping in index.entries.values) {
       if (![
@@ -159,6 +172,7 @@ extension _DiscordMaintenance on DiscordRestStorageService {
       }
     }
     if (shouldYield()) return;
+    metadataSnapshot?.beginPhase(MaintenanceAuditPhase.listingThreads);
     final journalMapping = index[storageJournalFolderId];
     if (journalMapping == null ||
         verifiedHeaders.contains(storageJournalFolderId)) {
@@ -253,6 +267,13 @@ extension _DiscordMaintenance on DiscordRestStorageService {
     final poolThreads = _shared.view.catalog.values
         .map((r) => r.text('threadId'))
         .toSet();
+    final missingReferencedThreads = referenced.keys
+        .where((id) => !threads.containsKey(id))
+        .toList(growable: false);
+    metadataSnapshot?.beginPhase(
+      MaintenanceAuditPhase.checkingThreads,
+      total: threads.length + missingReferencedThreads.length,
+    );
     for (final entry in threads.entries) {
       if (shouldYield()) return;
       final id = entry.key;
@@ -323,7 +344,10 @@ extension _DiscordMaintenance on DiscordRestStorageService {
           if (error.statusCode != 404) rethrow;
         }
       }
-      if (!recognized) continue;
+      if (!recognized) {
+        metadataSnapshot?.finishUnit();
+        continue;
+      }
       // Recent remote activity may belong to another client. Defer it.
       final snowflake = BigInt.tryParse(
         entry.value['last_message_id']?.toString() ?? id,
@@ -377,10 +401,9 @@ extension _DiscordMaintenance on DiscordRestStorageService {
           await _archiveIdleThread(id, shouldYield)) {
         archived++;
       }
+      metadataSnapshot?.finishUnit();
     }
-    for (final thread in referenced.keys.where(
-      (id) => !threads.containsKey(id),
-    )) {
+    for (final thread in missingReferencedThreads) {
       if (shouldYield()) return;
       try {
         await _request(() => _dio.get('channels/$thread'));
@@ -388,6 +411,7 @@ extension _DiscordMaintenance on DiscordRestStorageService {
         if (error.statusCode != 404) rethrow;
         orphanMetadata++;
       }
+      metadataSnapshot?.finishUnit();
     }
     if (shouldYield()) return;
     final localMutations = await _shared.local.intents(_trashMoveScope);

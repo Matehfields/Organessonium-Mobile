@@ -828,7 +828,7 @@
   "@performanceRestoreAutomatic": {
     "description": "Text for performance restore automatic in app settings and encryption preferences."
   },
-  "performanceManualLimits": "Manual mode sets the number of concurrent upload and download parts. Preparation and new file transfers follow the device budget.",
+  "performanceManualLimits": "Manual mode sets the number of active uploads and concurrent upload and download parts. Preparation and download admission follow the device budget.",
   "@performanceManualLimits": {
     "description": "Text for performance manual limits in app settings and encryption preferences."
   },
@@ -1062,6 +1062,24 @@
   "@indexAuditRun": {"description": "Button to request the server index audit."},
   "indexAuditRunning": "Checking server indexes and files…",
   "@indexAuditRunning": {"description": "Status while the server index audit is running."},
+  "indexAuditReadingMetadata": "Reading folder metadata…",
+  "@indexAuditReadingMetadata": {"description": "Status while reading folder metadata during the index audit."},
+  "indexAuditCheckingSerials": "Checking folder serials…",
+  "@indexAuditCheckingSerials": {"description": "Status while comparing folder serials to their metadata."},
+  "indexAuditListingThreads": "Locating threads and references…",
+  "@indexAuditListingThreads": {"description": "Status while locating the Discord threads and references to verify."},
+  "indexAuditCheckingThreads": "Checking server attachments…",
+  "@indexAuditCheckingThreads": {"description": "Status while verifying attachment references in Discord threads."},
+  "indexAuditProcessedFolders": "Folders processed",
+  "@indexAuditProcessedFolders": {"description": "Label for completed and total folder reads in the current audit stage."},
+  "indexAuditProcessedThreads": "Threads processed",
+  "@indexAuditProcessedThreads": {"description": "Label for completed and total thread checks in the current audit stage."},
+  "indexAuditItemsFound": "Items found",
+  "@indexAuditItemsFound": {"description": "Count of distinct file and folder IDs found by the audit."},
+  "indexAuditMessagesRead": "Metadata messages read",
+  "@indexAuditMessagesRead": {"description": "Count of metadata messages read during the audit."},
+  "indexAuditStorageFound": "Storage found",
+  "@indexAuditStorageFound": {"description": "Accumulated storage of the distinct files found by the audit."},
   "indexAuditEmpty": "Waiting for the first check.",
   "@indexAuditEmpty": {"description": "Status before the first audit completes."},
   "indexAuditFolders": "Verified folders",

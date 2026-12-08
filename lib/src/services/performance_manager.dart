@@ -454,30 +454,27 @@ class ResourceBudgetController extends ChangeNotifier {
       preset.maxConcurrentDownloads,
       manual ? _preferredDownloads : 16,
     );
-    final uploads = math.min(
-      preset.maxConcurrentUploads,
-      manual ? _preferredUploads : 16,
-    );
     final downLimit = !_online
         ? 1
         : (_networkInfo == null ? 4 : _downloadLimit.value);
     final upLimit = !_online
         ? 1
         : (_networkInfo == null ? 2 : _uploadLimit.value);
+    final uploads = manual
+        ? _preferredUploads
+        : math.min(preset.maxConcurrentUploads, upLimit);
     final maxPreviews = manual && _foreground && _online
         ? _preferredPreviews
         : math.min(visual.maxConcurrentPreviewLoads, downLimit);
     final next = PerformanceProfile(
       mode: manual ? PerformanceMode.manual : preset.mode,
       maxConcurrentDownloads: math.min(downloads, downLimit),
-      maxConcurrentUploads: math.min(uploads, upLimit),
+      maxConcurrentUploads: uploads,
       // The disk-backed part window has a separate, bounded crypto stage.
       maxConcurrentDownloadParts: manual
           ? _preferredDownloads
           : math.min(downloads, downLimit),
-      maxConcurrentUploadParts: manual
-          ? _preferredUploads
-          : math.min(uploads, upLimit),
+      maxConcurrentUploadParts: uploads,
       maxConcurrentPreviewLoads: maxPreviews,
       previewPolicy: previewsEnabled
           ? visual.previewPolicy

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' show max;
 
 import 'package:battery_plus/battery_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -107,7 +108,7 @@ class BackupQueueService {
     await _queue.resetInterrupted();
     final processable = await _queue.eligible(
       settings,
-      limit: background ? 3 : null,
+      limit: background ? max(3, maxConcurrentUploads) : null,
     );
     if (processable.isEmpty) {
       await _notifications.cancel(notificationId);

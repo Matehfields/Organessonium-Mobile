@@ -5,6 +5,7 @@ import '../../l10n/app_locale.dart';
 import '../../l10n/app_strings.dart';
 import '../../l10n/localized_error.dart';
 import '../../models/app_settings.dart';
+import '../../services/maintenance_metadata_snapshot.dart';
 import '../../services/performance_manager.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_theme.dart';
@@ -758,9 +759,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (state.settings.isConfigured) ...[
             const Divider(),
             AnimatedBuilder(
-              animation: state,
+              animation: Listenable.merge([state, state.indexAuditProgress]),
               builder: (context, _) {
                 final audit = state.latestIndexAudit;
+                final progress = state.indexAuditProgress.value;
                 final locale = MaterialLocalizations.of(context);
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -769,11 +771,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       strings.indexAuditTitle,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    if (state.indexAuditRunning)
-                      Text(strings.indexAuditRunning)
+                    if (progress != null)
+                      _IndexAuditProgressView(progress)
                     else if (audit == null)
                       Text(strings.indexAuditEmpty),
-                    if (audit != null) ...[
+                    if (audit != null && progress == null) ...[
                       Text(
                         '${locale.formatShortDate(audit.completedAt)} · ${locale.formatTimeOfDay(TimeOfDay.fromDateTime(audit.completedAt))}',
                       ),
@@ -814,6 +816,70 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _IndexAuditProgressView extends StatelessWidget {
+  const _IndexAuditProgressView(this.progress);
+
+  final MaintenanceAuditProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
+    final locale = MaterialLocalizations.of(context);
+    final phase = switch (progress.phase) {
+      MaintenanceAuditPhase.preparing => strings.indexAuditRunning,
+      MaintenanceAuditPhase.readingMetadata =>
+        strings.indexAuditReadingMetadata,
+      MaintenanceAuditPhase.checkingSerials =>
+        strings.indexAuditCheckingSerials,
+      MaintenanceAuditPhase.listingThreads => strings.indexAuditListingThreads,
+      MaintenanceAuditPhase.checkingThreads =>
+        strings.indexAuditCheckingThreads,
+    };
+    final processed = locale.formatDecimal(progress.processed);
+    final total = locale.formatDecimal(progress.total);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(phase),
+        if (progress.total > 0) ...[
+          const SizedBox(height: 8),
+          LinearProgressIndicator(
+            value: (progress.processed / progress.total).clamp(0.0, 1.0),
+            semanticsLabel: phase,
+            semanticsValue: '$processed / $total',
+          ),
+        ],
+        const SizedBox(height: 8),
+        for (final (label, value) in [
+          if (progress.total > 0)
+            (
+              progress.phase == MaintenanceAuditPhase.checkingThreads
+                  ? strings.indexAuditProcessedThreads
+                  : strings.indexAuditProcessedFolders,
+              '$processed / $total',
+            ),
+          (strings.indexAuditItemsFound, locale.formatDecimal(progress.items)),
+          (strings.indexAuditFiles, locale.formatDecimal(progress.files)),
+          (
+            strings.indexAuditMessagesRead,
+            locale.formatDecimal(progress.metadataMessages),
+          ),
+          (
+            strings.indexAuditStorageFound,
+            FileFormatters.bytes(progress.storedBytes),
+          ),
+        ])
+          Row(
+            children: [
+              Expanded(child: Text(label)),
+              Text(value),
+            ],
+          ),
+      ],
     );
   }
 }

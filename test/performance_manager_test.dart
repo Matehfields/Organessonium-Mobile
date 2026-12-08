@@ -58,7 +58,7 @@ void main() {
         ..configure(mode: PerformanceMode.manual, settings: _manual)
         ..sample(memory: memory(), signals: _fast);
       addTearDown(controller.dispose);
-      expect(controller.profile.maxConcurrentUploads, 4);
+      expect(controller.profile.maxConcurrentUploads, 16);
       expect(controller.profile.maxConcurrentDownloads, 6);
       expect(controller.profile.maxConcurrentDownloadParts, 16);
       expect(controller.profile.maxConcurrentUploadParts, 16);
@@ -96,7 +96,7 @@ void main() {
       expect(controller.profile, same(healthy));
       now += const Duration(seconds: 15);
       controller.sample(memory: warning);
-      expect(controller.profile.maxConcurrentUploads, 1);
+      expect(controller.profile.maxConcurrentUploads, 16);
       expect(
         controller.profile.imageCacheMaximumSizeBytes,
         lessThan(healthy.imageCacheMaximumSizeBytes),
@@ -235,16 +235,16 @@ void main() {
       controller.sample(
         signals: const RuntimeResourceSignals(thermalThrottling: true),
       );
-      expect(controller.profile.maxConcurrentUploads, 1);
+      expect(controller.profile.maxConcurrentUploads, 16);
       controller.setForeground(false);
       controller.sample(signals: _fast, memory: memory());
       now += const Duration(seconds: 30);
       controller.sample(signals: _fast, memory: memory());
-      expect(controller.profile.maxConcurrentUploads, 1);
+      expect(controller.profile.maxConcurrentUploads, 16);
       expect(controller.profile.videoPrefetchChunks, 0);
       expect(controller.profile.maxConcurrentPreviewLoads, 1);
       controller.setForeground(true);
-      expect(controller.profile.maxConcurrentUploads, 4);
+      expect(controller.profile.maxConcurrentUploads, 16);
     },
   );
 }

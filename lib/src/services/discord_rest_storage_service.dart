@@ -1245,6 +1245,7 @@ class DiscordRestStorageService
     RegistryLoadProgress? onProgress,
     RegistryReadError? onReadError,
     bool requireCompleteRead = false,
+    void Function(OrganessoniumFile entry)? onAuditEntry,
     void Function(String threadId, List<OrganessoniumFile> entries)?
     onVerifiedRead,
   }) async {
@@ -1308,7 +1309,10 @@ class DiscordRestStorageService
           if (entry.isFolder) {
             entry = entry.copyWith(threadId: index[entry.id]?.threadId ?? '');
           }
-          entries.putIfAbsent(entry.id, () => entry);
+          entries.putIfAbsent(entry.id, () {
+            onAuditEntry?.call(entry);
+            return entry;
+          });
         } catch (error) {
           unreadable = true;
           if (onReadError == null &&

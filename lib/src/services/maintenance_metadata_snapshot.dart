@@ -23,11 +23,94 @@ class MaintenanceIndexAudit {
   final int? journalMessages;
 }
 
+enum MaintenanceAuditPhase {
+  preparing,
+  readingMetadata,
+  checkingSerials,
+  listingThreads,
+  checkingThreads,
+}
+
+class MaintenanceAuditProgress {
+  const MaintenanceAuditProgress({
+    this.phase = MaintenanceAuditPhase.preparing,
+    this.processed = 0,
+    this.total = 0,
+    this.items = 0,
+    this.files = 0,
+    this.storedBytes = 0,
+    this.metadataMessages = 0,
+  });
+
+  final MaintenanceAuditPhase phase;
+  final int processed, total, items, files, storedBytes, metadataMessages;
+}
+
 /// Compact references from complete reads in the current maintenance pass.
 /// These observations are for the audit only and never authorize deletion.
 class MaintenanceMetadataSnapshot {
+  MaintenanceMetadataSnapshot({this.onProgress});
+
+  final void Function(MaintenanceAuditProgress)? onProgress;
   final _folders =
       <String, ({String threadId, MaintenanceMetadataReferences references})>{};
+  final _seenItems = <String>{};
+  final _messagesByFolder = <String, int>{};
+  final _updateClock = Stopwatch()..start();
+  var _phase = MaintenanceAuditPhase.preparing;
+  var _processed = 0;
+  var _total = 0;
+  var _files = 0;
+  var _storedBytes = 0;
+  var _metadataMessages = 0;
+
+  void beginPhase(MaintenanceAuditPhase phase, {int total = 0}) {
+    _phase = phase;
+    _processed = 0;
+    _total = total;
+    _reportProgress(immediate: true);
+  }
+
+  void observeEntry(OrganessoniumFile entry) {
+    if (onProgress == null || !_seenItems.add(entry.id) || !entry.isFile) {
+      return;
+    }
+    _files++;
+    _storedBytes += entry.storedSizeBytes;
+  }
+
+  void metadataPageRead(String folderId, int scanned) {
+    final previous = _messagesByFolder[folderId] ?? 0;
+    if (scanned > previous) {
+      _messagesByFolder[folderId] = scanned;
+      _metadataMessages += scanned - previous;
+    }
+    _reportProgress();
+  }
+
+  void finishUnit() {
+    _processed++;
+    _reportProgress(immediate: _processed == _total);
+  }
+
+  void _reportProgress({bool immediate = false}) {
+    if (onProgress == null ||
+        (!immediate && _updateClock.elapsedMilliseconds < 120)) {
+      return;
+    }
+    _updateClock.reset();
+    onProgress!(
+      MaintenanceAuditProgress(
+        phase: _phase,
+        processed: _processed,
+        total: _total,
+        items: _seenItems.length,
+        files: _files,
+        storedBytes: _storedBytes,
+        metadataMessages: _metadataMessages,
+      ),
+    );
+  }
 
   void record(
     String folderId,
