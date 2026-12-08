@@ -115,8 +115,9 @@ class Android:
 
     def nodes(self):
         raw = self.adb(
-            "shell", "uiautomator dump /data/local/tmp/org-ci-ui.xml >/dev/null"
-            " && cat /data/local/tmp/org-ci-ui.xml; rm -f /data/local/tmp/org-ci-ui.xml",
+            "shell", "ui=/data/local/tmp/org-ci-ui.xml; "
+            "trap 'rm -f \"$ui\"' EXIT; "
+            "rm -f \"$ui\" && uiautomator dump \"$ui\" >/dev/null && cat \"$ui\"",
             timeout=15, required=False,
         )
         try:
@@ -163,6 +164,8 @@ class Android:
         )
 
     def show_setup(self):
+        self.key("KEYCODE_WAKEUP")
+        self.adb("shell", "wm", "dismiss-keyguard")
         self.adb("shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity")
         self.label(SETUP_PROMPT, timeout=90)
 
@@ -224,7 +227,7 @@ def smoke(device, apk):
     if device.adb("shell", "pm", "path", PACKAGE, required=False).strip():
         raise CheckError("The UI smoke check requires a fresh emulator without Organessonium.")
     device.adb("install", "--no-incremental", apk, timeout=120)
-    device.adb("shell", "wm", "dismiss-keyguard")
+    device.adb("shell", "svc", "power", "stayon", "true")
     device.adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
     device.adb("shell", "cmd", "locale", "set-app-locales", PACKAGE, "--user", "0",
                "--locales", "en-US")

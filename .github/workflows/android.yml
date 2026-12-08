@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       require_discord:
@@ -81,9 +83,19 @@ jobs:
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=android-ci\nkeyPassword=%s\n' \
             "$store" "$ANDROID_CI_KEY_PASSWORD" "$ANDROID_CI_KEY_PASSWORD" > android/key.properties
 
-      - name: Compile and verify all standard Flutter Android ABIs
+      - name: Compile the release APK
+        run: flutter build apk --release
+
+      - name: Save the compiled APK for testing
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: android-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Verify all standard Flutter Android ABIs
         run: |
-          flutter build apk --release
           git diff --exit-code -- pubspec.lock
           python3 tool/ci/android_ui.py abi --apk "$RELEASE_APK"
 
@@ -94,7 +106,7 @@ jobs:
           adb start-server
           emulator_log="$RUNNER_TEMP/emulator.log"
           nohup "$ANDROID_HOME/emulator/emulator" @organessonium-ci -port 5554 \
-            -no-window -no-snapshot -noaudio -no-boot-anim -gpu software \
+            -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader -feature -Vulkan \
             > "$emulator_log" 2>&1 &
           emulator_pid=$!
           for attempt in {1..90}; do
@@ -109,7 +121,35 @@ jobs:
           exit 1
 
       - name: Exercise the installed release UI
+        id: release-ui
         run: python3 tool/ci/android_ui.py smoke --apk "$RELEASE_APK"
+
+      - name: Capture a failed Android smoke test
+        if: failure() && steps.release-ui.outcome == 'failure'
+        run: |
+          diagnostics="$RUNNER_TEMP/android-ui-failure"
+          mkdir -p "$diagnostics"
+          tail -n 80 "$RUNNER_TEMP/emulator.log" > "$diagnostics/emulator.txt"
+          if ! timeout 15 adb exec-out screencap -p > "$diagnostics/screen.png"; then
+            rm -f "$diagnostics/screen.png"
+            echo "::notice::The emulator did not provide a screenshot after the UI test failed."
+          fi
+          if ! timeout 15 adb shell dumpsys window > "$RUNNER_TEMP/android-window.txt"; then
+            echo "::notice::The emulator did not provide its window state."
+          fi
+          sed -n '/mCurrentFocus=/p; /mFocusedApp=/p' "$RUNNER_TEMP/android-window.txt" > "$diagnostics/window.txt"
+          if ! timeout 15 adb logcat -b crash -d -t 40 > "$diagnostics/android-crash.txt"; then
+            echo "::notice::The emulator did not provide its Android crash log."
+          fi
+
+      - name: Save Android smoke test diagnostics
+        if: failure() && steps.release-ui.outcome == 'failure'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: android-ui-failure
+          path: ${{ runner.temp }}/android-ui-failure/
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Check whether the Discord bot is configured
         id: discord-config
@@ -128,22 +168,36 @@ jobs:
           fi
 
       - name: Verify real Discord uploads and downloads through the app
-        id: discord
         if: steps.discord-config.outputs.available == 'true'
         env:
           ORGANESSONIUM_CI_BOT_TOKEN: ${{ secrets.ORGANESSONIUM_CI_BOT_TOKEN }}
           ORGANESSONIUM_CI_GUILD_ID: ${{ secrets.ORGANESSONIUM_CI_GUILD_ID }}
           ORGANESSONIUM_CI_RECOVERY: ${{ secrets.ORGANESSONIUM_CI_RECOVERY }}
           ORGANESSONIUM_CI_RECOVERY_PASSWORD: ${{ secrets.ORGANESSONIUM_CI_RECOVERY_PASSWORD }}
-        run: |
-          python3 tool/ci/android_ui.py discord
-          echo 'verified=true' >> "$GITHUB_OUTPUT"
+        run: python3 tool/ci/android_ui.py discord
 
-      - name: Save the verified release APK
-        if: success() && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+  publish-test-apk:
+    name: Attach the tested APK to the GitHub Release
+    if: github.event_name == 'release' && github.repository == 'Matehfields/Organessonium-Mobile'
+    needs: android
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: android-release-${{ steps.discord.outputs.verified == 'true' && 'discord-verified' || 'ui-verified' }}
-          path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
-          retention-days: 7
+          name: android-release-apk
+          path: ${{ runner.temp }}/android-test-build
+      - name: Publish the APK asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cd "$RUNNER_TEMP/android-test-build"
+          asset=Organessonium-Android-test.apk
+          assets="$(gh release view --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' -- "$RELEASE_TAG")"
+          if ! printf '%s\n' "$assets" | grep -Fxq "$asset"; then
+            mv app-release.apk "$asset"
+            gh release upload --repo "$GITHUB_REPOSITORY" -- "$RELEASE_TAG" "$asset"
+          fi
